@@ -1,5 +1,7 @@
 import React from "react";
 import Link from "next/link";
+import { SITE_URL } from "@/app/lib/site";
+import { buildMetadata } from "@/app/lib/metadata";
 
 // Schema markup for Categories page
 const categoriesSchema = {
@@ -7,13 +9,13 @@ const categoriesSchema = {
   "@type": "CollectionPage",
   "name": "Blog Categories - India Elects",
   "description": "Explore blogs by categories on India Elects. Find articles about politics, elections, governance and more.",
-  "url": "https://indiaelects.vercel.app/blogs/categories",
+  "url": `${SITE_URL}/blogs/categories`,
   "publisher": {
     "@type": "Organization",
     "name": "India Elects",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://indiaelects.vercel.app/logo.png"
+      "url": `${SITE_URL}/logo.png`
     }
   }
 };
@@ -26,28 +28,35 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://indiaelects.vercel.app"
+      "item": `${SITE_URL}`
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Blogs",
-      "item": "https://indiaelects.vercel.app/blogs"
+      "item": `${SITE_URL}/blogs`
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "Categories",
-      "item": "https://indiaelects.vercel.app/blogs/categories"
+      "item": `${SITE_URL}/blogs/categories`
     }
   ]
 };
 
-export const metadata = {
-  title: "Blog Categories | India Elects",
-  description: "Explore blogs by categories on India Elects. Find articles about politics, elections, governance and more.",
-  keywords: ["blog categories", "Indian politics", "election blogs", "political articles", "governance"],
-};
+export const metadata = buildMetadata({
+  "title": "Blog Categories | India Elects",
+  "description": "Explore blogs by categories on India Elects. Find articles about politics, elections, governance and more.",
+  "path": "/blogs/categories",
+  "keywords": [
+    "blog categories",
+    "Indian politics",
+    "election blogs",
+    "political articles",
+    "governance"
+  ]
+});
 
 async function getCategoriesData() {
   try {

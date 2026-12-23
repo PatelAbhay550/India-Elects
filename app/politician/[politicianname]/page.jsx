@@ -1,7 +1,11 @@
 // pages/politician/[politicianname]/page.jsx
 
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getPoliticians } from "@/app/lib/data";
+import { buildMetadata } from "@/app/lib/metadata";
 import React from "react";
+import { SITE_URL } from "@/app/lib/site";
 
 // Function to generate schema markup for individual politician
 const generatePoliticianSchema = (politician) => ({
@@ -10,7 +14,7 @@ const generatePoliticianSchema = (politician) => ({
   "name": politician.name,
   "description": `Get all information about ${politician.name}, a prominent politician in India.`,
   "image": politician.image,
-  "url": `https://indiaelects.vercel.app/politician/${politician.name.replace(" ", "-").toLowerCase()}`,
+  "url": `${SITE_URL}/politician/${politician.name.replace(" ", "-").toLowerCase()}`,
   "jobTitle": "Politician",
   "nationality": "Indian",
   "knowsAbout": "Indian Politics"
@@ -24,93 +28,61 @@ const generateBreadcrumbSchema = (politician) => ({
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://indiaelects.vercel.app"
+      "item": `${SITE_URL}`
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Politicians",
-      "item": "https://indiaelects.vercel.app/politician"
+      "item": `${SITE_URL}/politician`
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": politician.name,
-      "item": `https://indiaelects.vercel.app/politician/${politician.name.replace(" ", "-").toLowerCase()}`
+      "item": `${SITE_URL}/politician/${politician.name.replace(" ", "-").toLowerCase()}`
     }
   ]
 });
 
 export async function generateMetadata({ params }) {
-  let metadata = {
-    title: "Politician | India Elects",
-    description: "Detailed biodata of Indian politicians",
-    openGraph: {
-      title: "Politician | India Elects",
-      description: "Detailed biodata of Indian politicians",
-      images:["https://upload.wikimedia.org/wikipedia/commons/4/44/Shri_Narendra_Modi%2C_Prime_Minister_of_India.jpg"], 
-    },
-  };
-  const { politicianname } = params;
-  if (politicianname) {
-    try {
-      const res = await fetch(
-        "https://xanimewatcher.vercel.app/politiciansdata.json",
-        {
-          next: { revalidate: 3660000000000 }, // Revalidate cache every hour
-        }
-      );
-      if (!res.ok) {
-        throw new Error("Failed to fetch data");
-      }
-      const data = await res.json();
-
-      const politician = data.find(
-        (p) =>
-          p.name.toLowerCase().replace(/\s+/g, "-") ===
-          politicianname.toLowerCase()
-      );
-
-      if (politician) {
-        const formattedName = politicianname.replace("-", " ");
-        metadata = {
-          title: `${formattedName} | India Elects`,
-          description: `Get all information about ${politician.name}, a prominent politician in India.`,
-          openGraph: {
-            title: `${formattedName} | India Elects`,
-            description: `Get all information about ${politician.name}, a prominent politician in India.`,
-            images: [politician.image],
-          },
-        };
-      }
-    } catch (err) {
-      console.error(
-        "Error fetching politician data for metadata:",
-        err.message
-      );
+  const { politicianname } = await params;
+  const path = `/politician/${politicianname.toLowerCase()}`;
+  try {
+    const data = await getPoliticians();
+    const politician = (Array.isArray(data) ? data : []).find(
+      (p) =>
+        p.name.toLowerCase().replace(/\s+/g, "-") === politicianname.toLowerCase()
+    );
+    if (politician) {
+      return buildMetadata({
+        title: `${politician.name} - Biography, Profile & Political Career | India Elects`,
+        description:
+          politician.biodata?.slice(0, 155) ||
+          `Get all information about ${politician.name}, a prominent politician in India.`,
+        path,
+        image: politician.image,
+        type: "profile",
+      });
     }
+  } catch (err) {
+    console.error("Error fetching politician data for metadata:", err.message);
   }
-
-  return metadata;
+  return {
+    title: "Politician Not Found | India Elects",
+    description: "Detailed biodata of Indian politicians.",
+    robots: { index: false, follow: true },
+  };
 }
 
 const PoliticianPage = async ({ params }) => {
-  const { politicianname } = params;
+  const { politicianname } = await params;
 
   let data;
   let error;
 
   try {
-    const res = await fetch(
-      "https://xanimewatcher.vercel.app/politiciansdata.json",
-      {
-        next: { revalidate: 3660000000000 }, // Revalidate cache every hour
-      }
-    );
-    if (!res.ok) {
-      throw new Error("Failed to fetch data");
-    }
-    data = await res.json();
+    data = await getPoliticians();
   } catch (err) {
     error = err.message;
   }
@@ -139,27 +111,7 @@ const PoliticianPage = async ({ params }) => {
   );
 
   if (!politician) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
-        <div className="bg-white rounded-lg shadow-xl p-8 max-w-md w-full mx-4">
-          <div className="text-center">
-            <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-yellow-100 mb-4">
-              <svg className="h-6 w-6 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
-              </svg>
-            </div>
-            <h3 className="text-lg font-medium text-gray-900 mb-2">Politician Not Found</h3>
-            <p className="text-sm text-gray-500 mb-4">The politician you're looking for doesn't exist in our database.</p>
-            <Link 
-              href="/politician"
-              className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-            >
-              Browse All Politicians
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
+    notFound();
   }
 
   const politicianSchema = generatePoliticianSchema(politician);

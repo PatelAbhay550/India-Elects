@@ -1,0 +1,26 @@
+name: SEO checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Start production server
+        run: npm run start &
+      - name: Wait for server
+        run: npx wait-on http://localhost:3000 --timeout 60000
+      - name: Check internal links, sitemaps and canonicals
+        run: node scripts/link-check.mjs http://localhost:3000
+        env:
+          LINK_CHECK_MAX_PAGES: "250"

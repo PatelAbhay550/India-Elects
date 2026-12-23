@@ -1,35 +1,66 @@
 import React from "react";
 import Link from "next/link";
 import Footer from "@/components/footer";
+import { notFound } from "next/navigation";
+import { getBlogs } from "@/app/lib/data";
+import { buildMetadata } from "@/app/lib/metadata";
 
 const POSTS_PER_PAGE = 3;
 
 async function getCategoryData(category) {
-  const res = await fetch("https://xanimewatcher.vercel.app/blogs.json");
-  const data = await res.json();
-  return data.categories[category] || [];
+  const data = await getBlogs();
+  const categories = data.categories || {};
+  if (!categories[category]) return null;
+  return categories[category];
 }
 
-export async function generateMetadata({ params }) {
-  const { category } = params;
-  return {
-    title: `${category} | India Elects`,
-    description: `Read the latest blogs in ${category} on India Elects.`,
-  };
+export async function generateMetadata({ params, searchParams }) {
+  const { category } = await params;
+  const { page } = await searchParams;
+  const pageNumber = Math.max(1, parseInt(page, 10) || 1);
+  const name = decodeURIComponent(category);
+  const path =
+    pageNumber > 1
+      ? `/blogs/${encodeURIComponent(category)}?page=${pageNumber}`
+      : `/blogs/${encodeURIComponent(category)}`;
+  return buildMetadata({
+    title: `${name} Blogs | India Elects`,
+    description: `Read the latest blogs in ${name} on India Elects.`,
+    path,
+    type: "website",
+  });
 }
 
-const CategoryPage = async ({ params }) => {
-  const { category } = params;
-  const page = parseInt(params.page) || 1; // Get the current page from params
-  const blogs = await getCategoryData(category);
+const CategoryPage = async ({ params, searchParams }) => {
+  const { category } = await params;
+  const { page: pageParam } = await searchParams;
+  const page = Math.max(1, parseInt(pageParam, 10) || 1);
+
+  let blogs;
+  try {
+    blogs = await getCategoryData(category);
+  } catch (error) {
+    return (
+      <div className="container mx-auto p-4 text-red-600">
+        Unable to load blog posts right now. Please try again shortly.
+      </div>
+    );
+  }
+
+  if (!blogs) {
+    notFound();
+  }
 
   const start = (page - 1) * POSTS_PER_PAGE;
   const end = start + POSTS_PER_PAGE;
   const currentBlogs = blogs.slice(start, end);
 
-  const totalPages = Math.ceil(blogs.length / POSTS_PER_PAGE);
+  const totalPages = Math.max(1, Math.ceil(blogs.length / POSTS_PER_PAGE));
 
-  const getPageUrl = (pageNum) => `/blogs/${category}/${pageNum}`;
+  const getPageUrl = (pageNum) =>
+    pageNum === 1
+      ? `/blogs/${category}`
+      : `/blogs/${category}?page=${pageNum}`;
 
   return (
     <div className="bg-gray-100 min-h-screen py-8">
@@ -53,6 +84,7 @@ const CategoryPage = async ({ params }) => {
                   src={blog.image}
                   alt={blog.title}
                   className="w-full h-48 object-cover"
+                  loading="lazy"
                 />
                 <div className="p-4">
                   <h3 className="text-xl font-bold">{blog.title}</h3>
@@ -64,24 +96,36 @@ const CategoryPage = async ({ params }) => {
             </Link>
           ))}
         </div>
-        <div className="flex justify-between mt-8">
-          <Link
-            href={page > 1 ? getPageUrl(page - 1) : "#"}
-            className={`bg-gray-300 text-gray-800 py-2 px-4 rounded-lg ${
-              page === 1 ? "opacity-50 cursor-not-allowed" : ""
-            }`}
-          >
-            Previous
-          </Link>
-          <Link
-            href={page < totalPages ? getPageUrl(page + 1) : "#"}
-            className={`bg-gray-300 text-gray-800 py-2 px-4 rounded-lg ${
-              page === totalPages ? "opacity-50 cursor-not-allowed" : ""
-            }`}
-          >
-            Next
-          </Link>
-        </div>
+        {totalPages > 1 && (
+          <div className="flex justify-between mt-8">
+            {page > 1 ? (
+              <Link
+                href={getPageUrl(page - 1)}
+                rel="prev"
+                className="bg-gray-300 text-gray-800 py-2 px-4 rounded-lg"
+              >
+                Previous
+              </Link>
+            ) : (
+              <span className="bg-gray-300 text-gray-800 py-2 px-4 rounded-lg opacity-50">
+                Previous
+              </span>
+            )}
+            {page < totalPages ? (
+              <Link
+                href={getPageUrl(page + 1)}
+                rel="next"
+                className="bg-gray-300 text-gray-800 py-2 px-4 rounded-lg"
+              >
+                Next
+              </Link>
+            ) : (
+              <span className="bg-gray-300 text-gray-800 py-2 px-4 rounded-lg opacity-50">
+                Next
+              </span>
+            )}
+          </div>
+        )}
       </div>
       <Footer />
     </div>

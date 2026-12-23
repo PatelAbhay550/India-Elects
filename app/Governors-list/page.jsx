@@ -1,5 +1,7 @@
 import Link from "next/link";
 import React from "react";
+import { SITE_URL } from "@/app/lib/site";
+import { buildMetadata } from "@/app/lib/metadata";
 
 // Schema markup for Governors page
 const governorsSchema = {
@@ -7,25 +9,25 @@ const governorsSchema = {
   "@type": "Article",
   "headline": "List of Governors of India",
   "description": "Complete list of Governors serving in Indian states and Union Territories with their roles and responsibilities",
-  "url": "https://indiaelects.vercel.app/Governors-list",
+  "url": `${SITE_URL}/Governors-list`,
   "datePublished": "2024-01-01",
   "dateModified": new Date().toISOString(),
   "author": {
     "@type": "Organization",
     "name": "India Elects",
-    "url": "https://indiaelects.vercel.app"
+    "url": `${SITE_URL}`
   },
   "publisher": {
     "@type": "Organization",
     "name": "India Elects",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://indiaelects.vercel.app/logo.png"
+      "url": `${SITE_URL}/logo.png`
     }
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://indiaelects.vercel.app/Governors-list"
+    "@id": `${SITE_URL}/Governors-list`
   }
 };
 
@@ -37,13 +39,13 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://indiaelects.vercel.app"
+      "item": `${SITE_URL}`
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Governors of India",
-      "item": "https://indiaelects.vercel.app/Governors-list"
+      "item": `${SITE_URL}/Governors-list`
     }
   ]
 };
@@ -71,20 +73,20 @@ const faqSchema = {
   ]
 };
 
-export const metadata = {
-  title: "Governors of India List | India Elects",
-  description:
-    "List of Governors of Indian states with their respective states.",
-  keywords: [
+export const metadata = buildMetadata({
+  "title": "Governors of India List | India Elects",
+  "description": "List of Governors of Indian states with their respective states.",
+  "path": "/Governors-list",
+  "keywords": [
     "Governors of India",
     "Indian Governors",
     "State Governors",
     "Governors list",
     "India government leaders",
     "state governance India",
-    "political leaders India",
-  ],
-};
+    "political leaders India"
+  ]
+});
 
 const Governors = async () => {
   let data;

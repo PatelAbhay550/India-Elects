@@ -1,26 +1,45 @@
 import Footer from "@/components/footer";
 import Link from "next/link";
 import React from "react";
+import { SITE_URL } from "@/app/lib/site";
+import { buildMetadata } from "@/app/lib/metadata";
+
+export const metadata = buildMetadata({
+  "title": "India Elects | Get Latest Indian Election Data & Political Information",
+  "description": "Get the latest Indian election data, Prime Ministers list, neighboring countries info, and comprehensive political information. Your source for Indian politics and governance.",
+  "path": "/",
+  "image": "/og-image.png",
+  "keywords": [
+    "India Elections",
+    "Prime Ministers",
+    "Politics",
+    "Lok Sabha",
+    "State Elections",
+    "Indian Democracy",
+    "Political Leaders"
+  ]
+});
+
 
 // Schema markup for homepage
 const homePageSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "India Elects",
-  "url": "https://indiaelects.vercel.app",
+  "url": `${SITE_URL}`,
   "description": "Comprehensive platform for Indian election results, political analysis, and electoral data. Get detailed information about Lok Sabha elections, state assembly elections, and political leaders.",
   "publisher": {
     "@type": "Organization",
     "name": "India Elects",
-    "url": "https://indiaelects.vercel.app",
+    "url": `${SITE_URL}`,
     "logo": {
       "@type": "ImageObject",
-      "url": "https://indiaelects.vercel.app/logo.png"
+      "url": `${SITE_URL}/logo.png`
     }
   },
   "potentialAction": {
     "@type": "SearchAction",
-    "target": "https://indiaelects.vercel.app/search?q={search_term_string}",
+    "target": `${SITE_URL}/search?q={search_term_string}`,
     "query-input": "required name=search_term_string"
   }
 };
@@ -29,8 +48,8 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "India Elects",
-  "url": "https://indiaelects.vercel.app",
-  "logo": "https://indiaelects.vercel.app/logo.png",
+  "url": `${SITE_URL}`,
+  "logo": `${SITE_URL}/logo.png`,
   "description": "Leading platform for Indian election data, political analysis, and electoral information",
   "sameAs": [
     "https://twitter.com/indiaelects",
@@ -39,7 +58,7 @@ const organizationSchema = {
   "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "customer service",
-    "url": "https://indiaelects.vercel.app/ContactUs"
+    "url": `${SITE_URL}/ContactUs`
   }
 };
 
@@ -51,7 +70,7 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://indiaelects.vercel.app"
+      "item": `${SITE_URL}`
     }
   ]
 };
@@ -90,6 +109,13 @@ const HomePage = async () => {
   };
 
   const menuItems = [
+    {
+      title: "Assembly Election 2027",
+      description: "Uttar Pradesh, Punjab and Manipur 2027 hubs with 2022 seat-wise results",
+      href: "/assembly",
+      icon: "🗳️",
+      gradient: "from-cyan-500 to-blue-600"
+    },
     {
       title: "Lok Sabha 2024 Results",
       description: "Get analytics of each constituency | Lok Sabha Election 2024",

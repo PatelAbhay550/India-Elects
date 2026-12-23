@@ -1,108 +1,74 @@
 import ElectionResults from "@/components/ElectionResults";
-import React from "react";
+import { getLoksabha2024Results } from "@/app/lib/data";
+import { buildMetadata } from "@/app/lib/metadata";
+import { SITE_URL } from "@/app/lib/site";
 
-// Schema markup for Lok Sabha Results 2024
+export const revalidate = 3600;
+
+export async function generateMetadata({ searchParams }) {
+  const { page } = await searchParams;
+  const pageNumber = Math.max(1, parseInt(page, 10) || 1);
+  const path =
+    pageNumber > 1 ? `/loksabha_result_2024?page=${pageNumber}` : "/loksabha_result_2024";
+  return buildMetadata({
+    title: "Lok Sabha Election Results 2024 - Constituency wise Results | India Elects",
+    description:
+      "Get constituency wise Lok Sabha election results 2024 with winners, runner-up candidates, victory margins, party-wise results and state-wise tables.",
+    path,
+    keywords: [
+      "Lok Sabha 2024",
+      "Lok Sabha election results 2024",
+      "constituency wise results",
+      "Indian general election 2024",
+      "Lok Sabha winners list",
+    ],
+    image: "/og-image.png",
+  });
+}
+
 const loksabhaResultsSchema = {
   "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Lok Sabha Election Results 2024 - Constituency wise Results",
-  "description": "Get constituency wise result Indian election data 2024, comprehensive information in form of Charts, tables.",
-  "author": {
-    "@type": "Organization",
-    "name": "India Elects",
-    "url": "https://indiaelects.vercel.app"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "India Elects",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://indiaelects.vercel.app/logo.png"
-    }
-  },
-  "datePublished": "2024-06-04",
-  "dateModified": "2024-06-08",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://indiaelects.vercel.app/loksabha_result_2024"
-  },
-  "articleSection": "Election Results",
-  "keywords": ["Lok Sabha 2024", "Election Results", "Constituency wise results", "Indian elections", "Parliamentary elections"],
-  "about": {
-    "@type": "Event",
-    "name": "Indian General Election 2024",
-    "startDate": "2024-04-19",
-    "endDate": "2024-06-01",
-    "location": {
-      "@type": "Country",
-      "name": "India"
-    }
-  }
-};
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://indiaelects.vercel.app"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Lok Sabha Results 2024",
-      "item": "https://indiaelects.vercel.app/loksabha_result_2024"
-    }
-  ]
-};
-
-export const metadata = {
-  title: "Constituency wise Result | Get 2024 Election data India",
+  "@type": "CollectionPage",
+  name: "Lok Sabha Election Results 2024 - Constituency wise Results",
   description:
-    "Get constituency wise result Indian election data 2024, comprehensive information in form of Charts, tables.",
+    "Constituency-wise results of the Indian Lok Sabha election 2024 with winners, runner up candidates and victory margins.",
+  isPartOf: { "@type": "WebSite", name: "India Elects", url: `${SITE_URL}` },
+  about: {
+    "@type": "Event",
+    name: "Indian General Election 2024",
+    startDate: "2024-04-19",
+    endDate: "2024-06-01",
+    location: { "@type": "Country", name: "India" },
+  },
 };
 
-const ElectionsPage = async () => {
-  let data;
-  let error;
+export default async function ElectionsPage({ searchParams }) {
+  const { page } = await searchParams;
+  const currentPage = Math.max(1, parseInt(page, 10) || 1);
 
+  let data;
   try {
-    const res = await fetch("http://indiaelects.vercel.app/api/e2024", {
-      next: { revalidate: 3660000000000 }, // Revalidate cache every hour
-    });
-    if (!res.ok) {
-      throw new Error("Failed to fetch data");
-    }
-    data = await res.json();
-  } catch (err) {
-    error = err.message;
-  }
-  if (error) {
-    return <div className="container mx-auto p-4 text-red-600">{error}</div>;
+    data = await getLoksabha2024Results();
+  } catch (error) {
+    return (
+      <div className="container mx-auto p-4 text-red-600">
+        Unable to load election data right now. Please try again shortly.
+      </div>
+    );
   }
 
   return (
     <>
-      {/* JSON-LD Schema Markup */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(loksabhaResultsSchema)
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(loksabhaResultsSchema) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema)
-        }}
+      <ElectionResults
+        results={data}
+        page={currentPage}
+        basePath="/loksabha_result_2024"
+        pageSize={60}
       />
-      
-      <ElectionResults results={data} />
     </>
   );
-};
-
-export default ElectionsPage;
+}

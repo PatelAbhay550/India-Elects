@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# India Elects
+
+Indian election results and political data platform (Next.js App Router).
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Custom domain (Phase 1)
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+The public site URL lives in one place: `NEXT_PUBLIC_SITE_URL`.
 
-## Learn More
+1. Buy a domain (for example `indiaelects.in`) and add it in Vercel → Project → Settings → Domains.
+2. Set the environment variable `NEXT_PUBLIC_SITE_URL=https://your-domain` in Vercel (Production and Preview) and in `.env.local` for local builds.
+3. Deploy. When `NEXT_PUBLIC_SITE_URL` is a custom domain, `middleware.js` permanently (301) redirects every `*.vercel.app` request to the same path on the custom domain.
+4. In Google Search Console, add the custom domain as a new property and submit `https://your-domain/sitemap.xml`. Use the Change of Address tool for the old `indiaelects.vercel.app` property.
 
-To learn more about Next.js, take a look at the following resources:
+All canonical tags, Open Graph URLs, structured data, sitemaps and `robots.txt` read `NEXT_PUBLIC_SITE_URL`, so no other code change is needed.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## SEO files
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+- `middleware.js` — legacy host 301 redirect, lower-case slug 301 redirects, `noindex` header for filter query states on `/explorer`, `/compare`, `/maps`, `/tools`.
+- `app/lib/site.js` — site URL, slug helpers.
+- `app/lib/metadata.js` — `buildMetadata()` for canonical URLs, robots directives and 1200x630 Open Graph images.
+- `app/lib/data.js` — server-side data access with ISR (24 h). Pages do not fetch their own HTTP routes.
+- `app/robots.js`, `app/sitemap.xml/route.js`, `app/sitemaps/[type]/route.js` — robots.txt and the sitemap index:
+  `/sitemaps/pages.xml`, `lok-sabha.xml`, `assembly.xml`, `constituencies.xml`, `politicians.xml`, `parties.xml`, `analysis.xml`, `datasets.xml`. Empty sitemaps are left out of the index until pages exist.
+- `scripts/link-check.mjs` — crawls a running deployment, follows sitemap URLs, and fails on broken internal links or wrong/missing canonicals.
 
-## Deploy on Vercel
+Run the link check against a running server:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+npm run start
+npm run check:links http://localhost:3000
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+`.github/workflows/seo-checks.yml` runs the build and the link check on every push and pull request.

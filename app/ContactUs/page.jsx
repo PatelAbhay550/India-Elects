@@ -1,4 +1,5 @@
 "use client";
+import { SITE_URL } from "@/app/lib/site";
 import Link from "next/link";
 import React, { useState } from "react";
 
@@ -8,7 +9,7 @@ const contactUsSchema = {
   "@type": "ContactPage",
   "name": "Contact India Elects",
   "description": "Get in touch with India Elects for election data inquiries, feedback, and support.",
-  "url": "https://indiaelects.vercel.app/ContactUs",
+  "url": `${SITE_URL}/ContactUs`,
   "mainEntity": {
     "@type": "Organization",
     "name": "India Elects",
@@ -16,7 +17,7 @@ const contactUsSchema = {
       "@type": "ContactPoint",
       "contactType": "customer service",
       "email": "patelabhay550@gmail.com",
-      "url": "https://indiaelects.vercel.app/ContactUs"
+      "url": `${SITE_URL}/ContactUs`
     }
   }
 };
@@ -29,13 +30,13 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://indiaelects.vercel.app"
+      "item": `${SITE_URL}`
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Contact Us",
-      "item": "https://indiaelects.vercel.app/ContactUs"
+      "item": `${SITE_URL}/ContactUs`
     }
   ]
 };

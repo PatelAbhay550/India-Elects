@@ -1,32 +1,45 @@
 import React from "react";
-import stateListData from "./state-list.json"; 
+import stateListData from "./state-list.json";
 import Link from "next/link";
+import Pagination from "./Pagination";
+import { loksabhaConstituencyPath } from "@/app/lib/site";
 
-const ElectionResults = ({ results }) => {
+const ElectionResults = ({
+  results,
+  page = 1,
+  basePath = "/loksabha_result_2024",
+  pageSize = 60,
+}) => {
   // Map state codes to state names
   const stateCodeToName = {};
   stateListData.forEach((state) => {
     stateCodeToName[state.STATE_CODE] = state.STATE;
   });
 
-  // Function to group results by state
-  const groupResultsByState = () => {
-    // Create an object to hold grouped results
-    const groupedResults = {};
+  const stateNameFor = (result) => stateCodeToName[result.stateCode] || "Other";
 
-    // Iterate through results and group by stateCode
-    results.forEach((result) => {
-      const stateName = stateCodeToName[result.stateCode];
-      if (!groupedResults[stateName]) {
-        groupedResults[stateName] = [];
-      }
-      groupedResults[stateName].push(result);
-    });
+  // Stable order: state, then constituency name.
+  const sortedResults = [...results].sort(
+    (a, b) =>
+      stateNameFor(a).localeCompare(stateNameFor(b)) ||
+      (a.constituency || "").localeCompare(b.constituency || "")
+  );
 
-    return groupedResults;
-  };
+  const totalResults = sortedResults.length;
+  const totalPages = Math.max(1, Math.ceil(totalResults / pageSize));
+  const safePage = Math.min(Math.max(1, page), totalPages);
+  const pageResults = sortedResults.slice((safePage - 1) * pageSize, safePage * pageSize);
+  const totalStates = new Set(sortedResults.map(stateNameFor)).size;
 
-  const groupedResults = groupResultsByState();
+  // Group the current page of results by state
+  const groupedResults = {};
+  pageResults.forEach((result) => {
+    const stateName = stateNameFor(result);
+    if (!groupedResults[stateName]) {
+      groupedResults[stateName] = [];
+    }
+    groupedResults[stateName].push(result);
+  });
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
       {/* Header Section */}
@@ -99,7 +112,7 @@ const ElectionResults = ({ results }) => {
                       >
                         {/* Constituency Header */}
                         <div className="border-b border-gray-200 pb-4 mb-4">
-                          <Link href={`/loksabha_result_2024/${result.constituency}`}>
+                          <Link href={loksabhaConstituencyPath(result.constituency)}>
                             <h3 className="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">
                               {result.constituency}
                             </h3>
@@ -177,8 +190,10 @@ const ElectionResults = ({ results }) => {
           </div>
         )}
 
+        <Pagination currentPage={safePage} totalPages={totalPages} basePath={basePath} />
+
         {/* Footer Stats */}
-        {Object.keys(groupedResults).length > 0 && (
+        {totalResults > 0 && (
           <div className="mt-12 bg-white rounded-2xl shadow-xl p-8">
             <h3 className="text-2xl font-bold text-gray-800 mb-6 text-center">
               Election Summary
@@ -186,21 +201,19 @@ const ElectionResults = ({ results }) => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="text-center p-6 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl">
                 <div className="text-3xl font-bold text-blue-600 mb-2">
-                  {Object.keys(groupedResults).length}
+                  {totalStates}
                 </div>
                 <div className="text-blue-800 font-medium">States/UTs</div>
               </div>
               <div className="text-center p-6 bg-gradient-to-br from-green-50 to-green-100 rounded-xl">
                 <div className="text-3xl font-bold text-green-600 mb-2">
-                  {Object.values(groupedResults).reduce((total, results) => total + results.length, 0)}
+                  {totalResults}
                 </div>
                 <div className="text-green-800 font-medium">Constituencies</div>
               </div>
               <div className="text-center p-6 bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl">
                 <div className="text-3xl font-bold text-purple-600 mb-2">
-                  {Object.values(groupedResults)
-                    .flat()
-                    .filter(result => result.status === "Result Declared").length}
+                  {sortedResults.filter(result => result.status === "Result Declared").length}
                 </div>
                 <div className="text-purple-800 font-medium">Results Declared</div>
               </div>

@@ -1,30 +1,45 @@
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
-import { images } from "wikipedia";
+import { SITE_URL, SITE_NAME, DEFAULT_TITLE, DEFAULT_DESCRIPTION } from "@/app/lib/site";
+import { OG_IMAGE_SIZE } from "@/app/lib/metadata";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata = {
-  title: "India Elects | Get Latest Indian Election Data & Political Information",
-  description:
-    "Get the latest Indian election data, Prime Ministers list, neighboring countries info, and comprehensive political information. Your source for Indian politics and governance.",
-  keywords: "India Elections, Prime Ministers, Politics, Lok Sabha, State Elections, Indian Democracy, Political Leaders",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: DEFAULT_TITLE,
+    template: `%s`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
   openGraph: {
-    title: "India Elects - Complete Indian Political Information Hub",
-    description: "Comprehensive election data, political information, and governance details for India",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     type: "website",
-    url: "https://indiaelects.vercel.app",
-    siteName: "India Elects",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    locale: "en_IN",
     images: [
       {
-        url: "https://indiaelects.vercel.app/og-image.png",
-        width: 800,
-        height: 600,
-        alt: "India Elects og-image",
+        url: `${SITE_URL}/og-image.png`,
+        ...OG_IMAGE_SIZE,
+        alt: "India Elects - Indian election results and data",
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    site: "@IndiaElects",
+    creator: "@IndiaElects",
+  },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#1d4ed8",
 };
 
 export default function RootLayout({ children }) {

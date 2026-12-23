@@ -1,6 +1,8 @@
 import Footer from "@/components/footer";
 import Link from "next/link";
 import { Metadata } from "next";
+import { SITE_URL } from "@/app/lib/site";
+import { buildMetadata } from "@/app/lib/metadata";
 const neighbouringCountries = [
   {
     id: 1,
@@ -275,21 +277,21 @@ const schemaMarkup = {
   "author": {
     "@type": "Organization",
     "name": "India Elects",
-    "url": "https://indiaelects.vercel.app"
+    "url": `${SITE_URL}`
   },
   "publisher": {
     "@type": "Organization",
     "name": "India Elects",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://indiaelects.vercel.app/logo.png"
+      "url": `${SITE_URL}/logo.png`
     }
   },
   "datePublished": "2024-01-01",
   "dateModified": "2024-12-01",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://indiaelects.vercel.app/neighbouring-countries"
+    "@id": `${SITE_URL}/neighbouring-countries`
   },
   "articleSection": "Geography",
   "keywords": ["India neighbours", "Pakistan", "China", "Nepal", "Bangladesh", "Bhutan", "Sri Lanka", "Myanmar", "Afghanistan", "India border countries", "South Asia"],
@@ -419,30 +421,35 @@ const breadcrumbSchemaMarkup = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://indiaelects.vercel.app"
+      "item": `${SITE_URL}`
     },
     {
       "@type": "ListItem", 
       "position": 2,
       "name": "Neighbouring Countries of India",
-      "item": "https://indiaelects.vercel.app/neighbouring-countries"
+      "item": `${SITE_URL}/neighbouring-countries`
     }
   ]
 };
 
-export const metadata = {
-  title: "Neighbouring Countries of India | Border Relations & Diplomacy | India Elects",
-  description: "Complete information about India's neighboring countries, border relations, diplomatic ties, trade partnerships, and geopolitical significance in South Asia.",
-  keywords: "India neighbours, Pakistan, China, Nepal, Bangladesh, Bhutan, Sri Lanka, Myanmar, Afghanistan, India border countries, South Asia",
-  openGraph: {
-    title: "Neighbouring Countries of India - Complete Guide | India Elects",
-    description: "Comprehensive information about India's neighboring countries, their relations, borders, and diplomatic ties.",
-    type: "website",
-  },
-  alternates: {
-    canonical: "/neighbouring-countries"
-  }
-};
+export const metadata = buildMetadata({
+  "title": "Neighbouring Countries of India | Border Relations & Diplomacy | India Elects",
+  "description": "Complete information about India's neighboring countries, border relations, diplomatic ties, trade partnerships, and geopolitical significance in South Asia.",
+  "path": "/neighbouring-countries",
+  "keywords": [
+    "India neighbours",
+    "Pakistan",
+    "China",
+    "Nepal",
+    "Bangladesh",
+    "Bhutan",
+    "Sri Lanka",
+    "Myanmar",
+    "Afghanistan",
+    "India border countries",
+    "South Asia"
+  ]
+});
 
 
 

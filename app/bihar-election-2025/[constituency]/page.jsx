@@ -1,217 +1,181 @@
+import { notFound, permanentRedirect } from "next/navigation";
+import Link from "next/link";
 import { toTitleCase } from "@/app/lib/TitleCase";
+import { getBihar2025Candidates } from "@/app/lib/data";
+import { SITE_URL, biharConstituencyPath, biharSlug } from "@/app/lib/site";
+import { buildMetadata, ogImageUrl } from "@/app/lib/metadata";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
-export async function generateStaticParams() {
+export const revalidate = 3600;
+export const dynamicParams = true;
+
+const ECI_RESULTS_URL = "https://results.eci.gov.in/";
+
+function displayNameFromSlug(slug) {
+  let decoded = slug;
   try {
-    const res = await fetch(
-      "https://www.thehindu.com/infographics/2025-11-16/bihar-assembly-election-results-2025/assets/data/2025.json",
-      {
-        next: { revalidate: 86400 },
-      }
-    );
+    decoded = decodeURIComponent(slug);
+  } catch {}
+  return toTitleCase(decoded.replace(/-/g, " "));
+}
 
-    if (!res.ok) {
-      return [];
-    }
+function normalizeSeat(value = "") {
+  let decoded = value;
+  try {
+    decoded = decodeURIComponent(value);
+  } catch {}
+  // Compare only letters and digits so that hyphens, spaces and dots in
+  // names such as "CHERIA - BARIARPUR" cannot break a valid slug.
+  return decoded.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
 
-    const data = await res.json();
-    const constituencySet = new Set();
-
-    Object.values(data).forEach((candidates) => {
-      candidates.forEach((candidate) => {
-        constituencySet.add(candidate.AC_Name);
-      });
-    });
-
-    return Array.from(constituencySet).map((constituency) => ({
-      constituency: constituency.toLowerCase().replace(/ /g, "-"),
-    }));
-  } catch (error) {
-    console.error("Error generating static params:", error);
-    return [];
-  }
+function findCandidates(all, slug) {
+  const target = normalizeSeat(slug);
+  return all
+    .filter((candidate) => normalizeSeat(candidate.AC_Name) === target)
+    .sort((a, b) => a.Position - b.Position);
 }
 
 export async function generateMetadata({ params }) {
   const { constituency } = await params;
-  const constituencyName = constituency
-    .replace(/-/g, " ")
-    .split(" ")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
+  const fallbackName = displayNameFromSlug(constituency);
 
-  return {
-    title: `${constituencyName} Assembly Constituency Results 2025 - Bihar Election | India Elects`,
-    description: `Detailed ${constituencyName} constituency results from Bihar Assembly Election 2025. View winning candidate, party performance, runner-up details, vote share, and margin statistics.`,
+  let candidates = [];
+  try {
+    const all = await getBihar2025Candidates();
+    candidates = findCandidates(all, constituency);
+  } catch (error) {
+    console.error("Bihar metadata error:", error.message);
+  }
+
+  if (!candidates.length) {
+    return {
+      title: `${fallbackName} Bihar Assembly Result 2025 | India Elects`,
+      description: `Bihar Assembly election result information for ${fallbackName}.`,
+      robots: { index: false, follow: true },
+    };
+  }
+
+  const winner = candidates[0];
+  const runnerUp = candidates[1];
+  const displayName = toTitleCase(winner.AC_Name);
+  const winnerName = toTitleCase(winner.Candidate);
+  const margin = runnerUp ? (winner.Votes - runnerUp.Votes).toLocaleString("en-IN") : "";
+  const canonicalPath = biharConstituencyPath(winner.AC_Name);
+  const title = `${displayName} Bihar Assembly Election Result 2025: Winner, Votes & Margin`;
+  const description = `${displayName} election result 2025. ${winnerName} (${winner.Party_name || winner.Party}) won with ${winner.Votes.toLocaleString("en-IN")} votes${margin ? ` by a margin of ${margin} votes` : ""}. View candidate-wise votes, vote share and runner-up details.`;
+  const image = ogImageUrl({
+    title: `${displayName} Bihar Assembly Result 2025`,
+    subtitle: `${winnerName} (${winner.Party_name || winner.Party}) won`,
+  });
+
+  return buildMetadata({
+    title,
+    description,
+    path: canonicalPath,
+    image,
+    type: "article",
+    publishedTime: "2025-11-16T00:00:00+05:30",
+    modifiedTime: "2025-11-23T00:00:00+05:30",
     keywords: [
-      `${constituencyName} election result`,
-      `${constituencyName} bihar assembly 2025`,
-      `${constituencyName} constituency`,
-      "bihar assembly election 2025",
-      "bihar election results",
-      `${constituencyName} winner 2025`,
-      "bihar legislative assembly",
+      `${displayName} election result 2025`,
+      `${displayName} Bihar assembly 2025`,
+      `${displayName} constituency`,
+      `${displayName} winner 2025`,
+      "Bihar Assembly Election 2025",
+      "Bihar election results",
     ],
-    openGraph: {
-      title: `${constituencyName} Bihar Assembly Election Results 2025 | India Elects`,
-      description: `Complete election results for ${constituencyName} constituency - winner, runner-up, party details, and vote statistics from Bihar Assembly Election 2025.`,
-      url: `https://indiaelects.vercel.app/bihar-election-2025/${constituency}`,
-      siteName: "India Elects",
-      images: [
-        {
-          url: `https://indiaelects.vercel.app/api/og?title=${constituencyName}%20Constituency%20Result%202025`,
-          width: 1200,
-          height: 630,
-          alt: "India Elects Logo",
+  });
+}
+
+function generateStructuredData(constituencyName, winner, canonicalPath) {
+  const url = `${SITE_URL}${canonicalPath}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: `${constituencyName} Bihar Assembly Election Result 2025`,
+    description: `Complete election results for ${constituencyName} assembly constituency including winner ${winner?.Candidate || ""} (${winner?.Party || ""}) with ${winner?.Votes ? winner.Votes.toLocaleString("en-IN") : ""} votes.`,
+    inLanguage: "en-IN",
+    isPartOf: { "@type": "WebSite", name: "India Elects", url: SITE_URL },
+    datePublished: "2025-11-16",
+    dateModified: "2025-11-23",
+    publisher: {
+      "@type": "Organization",
+      name: "India Elects",
+      url: SITE_URL,
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` },
+    },
+    mainEntity: {
+      "@type": "Event",
+      name: `${constituencyName} Constituency - Bihar Assembly Election 2025`,
+      startDate: "2025-11-16",
+      endDate: "2025-11-16",
+      location: {
+        "@type": "Place",
+        name: constituencyName,
+        containedInPlace: {
+          "@type": "AdministrativeArea",
+          name: "Bihar",
+          containedInPlace: { "@type": "Country", name: "India" },
         },
-      ],
-      locale: "en_IN",
-      type: "article",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${constituencyName} Bihar Assembly Results 2025`,
-      description: `${constituencyName} constituency election results - winner, party, vote share & margin. Bihar 2025.`,
-      images: ["https://indiaelects.vercel.app/logo.png"],
-      site: "@IndiaElects",
-      creator: "@IndiaElects",
-    },
-    metadataBase: new URL("https://indiaelects.vercel.app"),
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
       },
-    },
-    alternates: {
-      canonical: `https://indiaelects.vercel.app/bihar-election-2025/${constituency}`,
     },
   };
 }
 
-const generateStructuredData = (constituencyName, winner, allCandidates) => ({
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: `${constituencyName} Bihar Assembly Election Results 2025`,
-  description: `Complete election results for ${constituencyName} assembly constituency including winner ${winner?.Candidate || ""} (${winner?.Party || ""}) with ${winner?.Votes ? winner.Votes.toLocaleString() : ""} votes.`,
-  author: {
-    "@type": "Organization",
-    name: "India Elects",
-    url: "https://indiaelects.vercel.app",
-  },
-  publisher: {
-    "@type": "Organization",
-    name: "India Elects",
-    logo: {
-      "@type": "ImageObject",
-      url: "https://indiaelects.vercel.app/logo.png",
-    },
-  },
-  datePublished: "2025-11-16",
-  dateModified: "2025-11-23",
-  mainEntityOfPage: {
-    "@type": "WebPage",
-    "@id": `https://indiaelects.vercel.app/bihar-election-2025/${constituencyName.toLowerCase().replace(/ /g, "-")}`,
-  },
-  articleSection: "Election Results",
-  about: {
-    "@type": "Event",
-    name: `${constituencyName} Constituency - Bihar Assembly Election 2025`,
-    startDate: "2025-11-16",
-    endDate: "2025-11-16",
-    location: {
-      "@type": "Place",
-      name: constituencyName,
-      containedInPlace: {
-        "@type": "AdministrativeArea",
-        name: "Bihar",
-        containedInPlace: {
-          "@type": "Country",
-          name: "India",
-        },
-      },
-    },
-  },
-});
-
 export default async function ConstituencyPage({ params }) {
   const { constituency } = await params;
-  const constituencyName = constituency
-    .replace(/-/g, " ")
-    .toUpperCase();
 
   let data;
-  let error;
-
   try {
-    const res = await fetch(
-      "https://www.thehindu.com/infographics/2025-11-16/bihar-assembly-election-results-2025/assets/data/2025.json",
-      {
-        next: { revalidate: 3660000000000 },
-      }
-    );
-
-    if (!res.ok) {
-      throw new Error("Failed to fetch data");
-    }
-
-    data = await res.json();
-  } catch (err) {
-    error = err.message;
-  }
-
-  if (error) {
+    data = await getBihar2025Candidates();
+  } catch (error) {
     return (
       <div className="container mx-auto p-4 text-red-600">
-        Error loading data: {error}
+        Unable to load constituency data right now. Please try again shortly.
       </div>
     );
   }
 
-  // Extract all candidates for this constituency
-  const constituencyCandidates = [];
-  Object.values(data).forEach((candidates) => {
-    candidates.forEach((candidate) => {
-      if (candidate.AC_Name.toUpperCase() === constituencyName) {
-        constituencyCandidates.push({
-          ...candidate,
-          Vote_Percentage: ((candidate.Votes / candidate.Polled_Votes) * 100).toFixed(2),
-        });
-      }
-    });
-  });
-
-  // Sort by position
-  constituencyCandidates.sort((a, b) => a.Position - b.Position);
+  const constituencyCandidates = findCandidates(data, constituency);
 
   if (constituencyCandidates.length === 0) {
-    return (
-      <div className="container mx-auto p-4">
-        <h1 className="text-2xl font-bold">Constituency not found</h1>
-      </div>
-    );
+    notFound();
   }
 
   const winner = constituencyCandidates[0];
   const runnerUp = constituencyCandidates[1];
+  const canonicalPath = biharConstituencyPath(winner.AC_Name);
+  const requestedSlug = decodeURIComponent(constituency).toLowerCase();
+  if (requestedSlug !== biharSlug(winner.AC_Name)) {
+    permanentRedirect(canonicalPath);
+  }
   const totalPolledVotes = winner.Polled_Votes;
-  const constituencyDisplayName = toTitleCase(constituencyName);
+  const constituencyDisplayName = toTitleCase(winner.AC_Name);
 
   const structuredData = generateStructuredData(
     constituencyDisplayName,
     winner,
-    constituencyCandidates
+    canonicalPath
   );
+
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <Breadcrumbs
+        path={canonicalPath}
+        items={[
+          { name: "Home", href: "/" },
+          { name: "Assembly Elections", href: "/stateresults" },
+          { name: "Bihar 2025", href: "/bihar-election-2025" },
+          { name: constituencyDisplayName },
+        ]}
       />
       <main className="container mx-auto p-4 md:p-8">
         <header className="mb-6">
@@ -491,6 +455,23 @@ export default async function ConstituencyPage({ params }) {
               </div>
             </div>
           </section>
+          <p className="text-sm text-gray-600 mt-6">
+            Source: Election Commission of India results, published through the public
+            election data feed. See the{" "}
+            <a
+              href={ECI_RESULTS_URL}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="text-blue-600 underline"
+            >
+              official ECI results portal
+            </a>{" "}
+            for the primary record. Explore the{" "}
+            <Link href="/bihar-election-2025" className="text-blue-600 underline">
+              Bihar Assembly Election 2025 results
+            </Link>{" "}
+            for all constituencies.
+          </p>
         </article>
       </main>
     </>

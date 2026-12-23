@@ -16,6 +16,9 @@ const Footer = () => {
             <div>
               <h4 className="text-lg font-semibold text-white mb-4">Quick Links</h4>
               <div className="space-y-2">
+                <Link href="/assembly" className="block hover:text-blue-400 transition-colors">
+                  Assembly 2027
+                </Link>
                 <Link href="/loksabha_result_2024" className="block hover:text-blue-400 transition-colors">
                   Lok Sabha 2024
                 </Link>

@@ -1,6 +1,8 @@
 import Footer from "@/components/footer";
 import Link from "next/link";
 import { Metadata } from "next";
+import { SITE_URL } from "@/app/lib/site";
+import { buildMetadata } from "@/app/lib/metadata";
 
 // Schema markup for Prime Ministers page
 const primeMinistersSchema = {
@@ -11,21 +13,21 @@ const primeMinistersSchema = {
   "author": {
     "@type": "Organization",
     "name": "India Elects",
-    "url": "https://indiaelects.vercel.app"
+    "url": `${SITE_URL}`
   },
   "publisher": {
     "@type": "Organization",
     "name": "India Elects",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://indiaelects.vercel.app/logo.png"
+      "url": `${SITE_URL}/logo.png`
     }
   },
   "datePublished": "2024-01-01",
   "dateModified": "2024-12-01",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://indiaelects.vercel.app/prime-ministers"
+    "@id": `${SITE_URL}/prime-ministers`
   },
   "articleSection": "Politics",
   "keywords": ["Prime Ministers of India", "Indian PM list", "Narendra Modi", "Manmohan Singh", "Atal Bihari Vajpayee", "Indira Gandhi", "Jawaharlal Nehru", "Indian politics"]
@@ -39,30 +41,32 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://indiaelects.vercel.app"
+      "item": `${SITE_URL}`
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Prime Ministers of India",
-      "item": "https://indiaelects.vercel.app/prime-ministers"
+      "item": `${SITE_URL}/prime-ministers`
     }
   ]
 };
 
-export const metadata = {
-  title: "Prime Ministers of India | Complete List with Biography | India Elects",
-  description: "Complete list of all Prime Ministers of India from 1947 to 2024. Get detailed biography, tenure, political party, achievements and key policies of each PM.",
-  keywords: "Prime Ministers of India, Indian PM list, Narendra Modi, Manmohan Singh, Atal Bihari Vajpayee, Indira Gandhi, Jawaharlal Nehru, Indian politics",
-  openGraph: {
-    title: "Prime Ministers of India - Complete List | India Elects",
-    description: "Comprehensive information about all Prime Ministers of India with their biography, achievements and political career details.",
-    type: "website",
-  },
-  alternates: {
-    canonical: "/prime-ministers"
-  }
-};
+export const metadata = buildMetadata({
+  "title": "Prime Ministers of India | Complete List with Biography | India Elects",
+  "description": "Complete list of all Prime Ministers of India from 1947 to present. Get detailed biography, tenure, political party, achievements and key policies of each PM.",
+  "path": "/prime-ministers",
+  "keywords": [
+    "Prime Ministers of India",
+    "Indian PM list",
+    "Narendra Modi",
+    "Manmohan Singh",
+    "Atal Bihari Vajpayee",
+    "Indira Gandhi",
+    "Jawaharlal Nehru",
+    "Indian politics"
+  ]
+});
 
 const primeMinistersData = [
   {

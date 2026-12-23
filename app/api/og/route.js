@@ -1,74 +1,98 @@
-import { ImageResponse } from 'next/og';
-import { NextRequest } from 'next/server';
+import { ImageResponse } from "next/og";
 
-export const runtime = 'edge';
+export const runtime = "edge";
 
+function getHost() {
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "https://indiaelects.vercel.app";
+  try {
+    return new URL(site).host;
+  } catch {
+    return "indiaelects.vercel.app";
+  }
+}
+
+// Dynamic 1200x630 share image for election results and article pages.
+// /api/og?title=Nagina%20Lok%20Sabha%20Election%20Result%202024&subtitle=...
 export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
-    const title = searchParams.get('title') || 'India Elects';
-    const date = searchParams.get('date') || '';
+    const title = searchParams.get("title") || "India Elects";
+    const subtitle = searchParams.get("subtitle") || "Election results and data";
+    const host = getHost();
 
     return new ImageResponse(
       (
         <div
           style={{
-            height: '100%',
-            width: '100%',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            backgroundColor: '#000',
-            padding: '80px',
+            height: "100%",
+            width: "100%",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            backgroundColor: "#0f172a",
+            backgroundImage:
+              "linear-gradient(135deg, #1e3a8a 0%, #4c1d95 55%, #0f172a 100%)",
+            padding: "64px",
+            color: "#ffffff",
+            fontFamily: "sans-serif",
           }}
         >
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: '100%',
-              height: '100%',
-              border: '4px solid #e5e7eb',
-              borderRadius: '16px',
-              padding: '60px',
-            }}
-          >
-            <h1
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            <div
               style={{
-                fontSize: '64px',
-                fontWeight: 'bold',
-                color: '#fff',
-                textAlign: 'center',
-                marginBottom: '20px',
-                lineHeight: 1.2,
+                width: "56px",
+                height: "56px",
+                borderRadius: "12px",
+                backgroundColor: "#f59e0b",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: "32px",
+                fontWeight: 700,
+                color: "#0f172a",
+              }}
+            >
+              IE
+            </div>
+            <div style={{ fontSize: "30px", fontWeight: 700 }}>India Elects</div>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div
+              style={{
+                fontSize: title.length > 60 ? "56px" : "72px",
+                fontWeight: 800,
+                lineHeight: 1.15,
+                maxWidth: "1040px",
               }}
             >
               {title}
-            </h1>
-            {date && (
-              <p
+            </div>
+            {subtitle && (
+              <div
                 style={{
-                  fontSize: '32px',
-                  color: '#6b7280',
-                  marginTop: '20px',
+                  fontSize: "32px",
+                  color: "#cbd5e1",
+                  marginTop: "24px",
+                  maxWidth: "1000px",
                 }}
               >
-                {date}
-              </p>
+                {subtitle}
+              </div>
             )}
-            <div
-              style={{
-                marginTop: '40px',
-                fontSize: '28px',
-                color: '#374151',
-                fontWeight: 600,
-              }}
-            >
-              indiaelects.vercel.app
-            </div>
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              fontSize: "26px",
+              color: "#e2e8f0",
+            }}
+          >
+            <span>{host}</span>
+            <span>Verified election data</span>
           </div>
         </div>
       ),
@@ -79,8 +103,8 @@ export async function GET(request) {
     );
   } catch (e) {
     console.log(`${e.message}`);
-    return new Response(`Failed to generate the image`, {
+    return new Response("Failed to generate the image", {
       status: 500,
     });
   }
-              }
+}

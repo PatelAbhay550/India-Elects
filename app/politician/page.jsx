@@ -1,6 +1,8 @@
 
 import Link from "next/link";
 import React from "react";
+import { SITE_URL } from "@/app/lib/site";
+import { buildMetadata } from "@/app/lib/metadata";
 
 // Schema markup for Politicians page
 const politiciansSchema = {
@@ -8,13 +10,13 @@ const politiciansSchema = {
   "@type": "CollectionPage",
   "name": "Politicians Biodata",
   "description": "Read about various politicians around the country in concise and summarised manner. Explore about your favorite leaders",
-  "url": "https://indiaelects.vercel.app/politician",
+  "url": `${SITE_URL}/politician`,
   "publisher": {
     "@type": "Organization",
     "name": "India Elects",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://indiaelects.vercel.app/logo.png"
+      "url": `${SITE_URL}/logo.png`
     }
   },
   "mainEntity": {
@@ -32,22 +34,22 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://indiaelects.vercel.app"
+      "item": `${SITE_URL}`
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Politicians",
-      "item": "https://indiaelects.vercel.app/politician"
+      "item": `${SITE_URL}/politician`
     }
   ]
 };
 
-export const metadata = {
-  title: "Politicians Biodata | India Elects",
-  description:
-    "Read about various politicians around the country in concise and summarised manner. Explore about your favorite leaders",
-};
+export const metadata = buildMetadata({
+  "title": "Politicians Biodata | India Elects",
+  "description": "Read about various politicians around the country in concise and summarised manner. Explore about your favorite leaders.",
+  "path": "/politician"
+});
 
 const Politician = async () => {
   let data;

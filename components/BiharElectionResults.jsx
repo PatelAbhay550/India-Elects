@@ -1,8 +1,15 @@
 import React from "react";
 import Link from "next/link";
 import { toTitleCase } from "@/app/lib/TitleCase";
+import Pagination from "./Pagination";
+import { biharConstituencyPath } from "@/app/lib/site";
 
-const BiharElectionResults = ({ results }) => {
+const BiharElectionResults = ({
+  results,
+  page = 1,
+  basePath = "/bihar-election-2025",
+  pageSize = 24,
+}) => {
   // Get unique constituencies and their winners
   const constituenciesMap = {};
   results.forEach((candidate) => {
@@ -51,6 +58,11 @@ const BiharElectionResults = ({ results }) => {
 
   const totalSeats = winners.length;
   const majorityMark = Math.ceil(totalSeats / 2);
+
+  const sortedWinners = [...winners].sort((a, b) => a.AC_Name.localeCompare(b.AC_Name));
+  const totalPages = Math.max(1, Math.ceil(sortedWinners.length / pageSize));
+  const safePage = Math.min(Math.max(1, page), totalPages);
+  const pageWinners = sortedWinners.slice((safePage - 1) * pageSize, safePage * pageSize);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-amber-50">
@@ -197,9 +209,7 @@ const BiharElectionResults = ({ results }) => {
 
             <div className="p-8">
               <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-                {winners
-                  .sort((a, b) => a.AC_Name.localeCompare(b.AC_Name))
-                  .map((winner, index) => (
+                {pageWinners.map((winner, index) => (
                     <div
                       key={index}
                       className="group bg-gradient-to-br from-white to-gray-50 border-2 border-gray-200 rounded-xl p-6 hover:shadow-xl hover:border-orange-300 transition-all duration-300 transform hover:-translate-y-1"
@@ -207,7 +217,7 @@ const BiharElectionResults = ({ results }) => {
                       {/* Constituency Header */}
                       <div className="border-b border-gray-200 pb-4 mb-4">
                         <Link
-                          href={`/bihar-election-2025/${winner.AC_Name.toLowerCase().replace(/ /g, "-")}`}
+                          href={biharConstituencyPath(winner.AC_Name)}
                         >
                           <h3 className="text-xl font-bold text-gray-800 group-hover:text-orange-600 transition-colors duration-300">
                             {toTitleCase(winner.AC_Name)}
@@ -274,6 +284,8 @@ const BiharElectionResults = ({ results }) => {
             </div>
           </div>
         </section>
+
+        <Pagination currentPage={safePage} totalPages={totalPages} basePath={basePath} />
 
         {/* Footer Stats */}
         <div className="bg-white rounded-2xl shadow-xl p-8">

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import React from "react";
-export const metadata = {
-  title: "Privacy Policy | India Elects",
-  description:
-    "The details about our privacy policy and how we collect and use data in our website",
-};
+import { buildMetadata } from "@/app/lib/metadata";
+export const metadata = buildMetadata({
+  "title": "Privacy Policy | India Elects",
+  "description": "The details about our privacy policy and how we collect and use data in our website.",
+  "path": "/PrivacyPolicy"
+});
 const PrivacyPolicy = () => {
   return (
     <div className="bg-gray-100 min-h-screen">

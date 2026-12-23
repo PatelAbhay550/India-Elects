@@ -1,5 +1,8 @@
 import AndhraResults from "@/components/AndhraResults";
 import React from "react";
+import { SITE_URL } from "@/app/lib/site";
+import { buildMetadata } from "@/app/lib/metadata";
+import { getAndhra2024Results } from "@/app/lib/data";
 
 // Schema markup for Andhra Pradesh Assembly Results
 const andhraResultsSchema = {
@@ -10,21 +13,21 @@ const andhraResultsSchema = {
   "author": {
     "@type": "Organization",
     "name": "India Elects",
-    "url": "https://indiaelects.vercel.app"
+    "url": `${SITE_URL}`
   },
   "publisher": {
     "@type": "Organization",
     "name": "India Elects",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://indiaelects.vercel.app/logo.png"
+      "url": `${SITE_URL}/logo.png`
     }
   },
   "datePublished": "2024-06-04",
   "dateModified": "2024-06-08",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://indiaelects.vercel.app/stateresults/Andhrapradesh"
+    "@id": `${SITE_URL}/stateresults/Andhrapradesh`
   },
   "articleSection": "Election Results",
   "keywords": ["Andhra Pradesh Elections 2024", "AP Assembly Results", "Legislative Assembly", "Constituency Results"],
@@ -51,41 +54,35 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://indiaelects.vercel.app"
+      "item": `${SITE_URL}`
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "State Results",
-      "item": "https://indiaelects.vercel.app/stateresults"
+      "item": `${SITE_URL}/stateresults`
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "Andhra Pradesh Results",
-      "item": "https://indiaelects.vercel.app/stateresults/Andhrapradesh"
+      "item": `${SITE_URL}/stateresults/Andhrapradesh`
     }
   ]
 };
 
-export const metadata = {
-  title: "Andhra Pradesh 2024 Legislative Assembly Result | India Elects",
-  description:
-    "Get constituency wise result of Andhra Pradesh 2024 Legislative Assembly, comprehensive information in form of Charts, tables.",
-};
+export const metadata = buildMetadata({
+  "title": "Andhra Pradesh 2024 Legislative Assembly Result | India Elects",
+  "description": "Get constituency wise result of Andhra Pradesh 2024 Legislative Assembly, comprehensive information in form of charts and tables.",
+  "path": "/stateresults/Andhrapradesh"
+});
 
 const Andhra = async () => {
   let data;
   let error;
 
   try {
-    const res = await fetch("http://indiaelects.vercel.app/api/andhraresult", {
-      next: { revalidate: 3660000000000 }, // Revalidate cache every hour
-    });
-    if (!res.ok) {
-      throw new Error("Failed to fetch data");
-    }
-    data = await res.json();
+    data = await getAndhra2024Results();
   } catch (err) {
     error = err.message;
   }

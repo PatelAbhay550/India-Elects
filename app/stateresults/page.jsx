@@ -1,5 +1,18 @@
 import Link from "next/link";
 import React from "react";
+import { buildMetadata } from "@/app/lib/metadata";
+import {
+  ASSEMBLY_LIST,
+  assemblyStatePath,
+  formatPercent,
+} from "@/app/lib/assembly";
+
+export const metadata = buildMetadata({
+  "title": "State Election Results 2024 - Legislative Assembly Results | India Elects",
+  "description": "Comprehensive analysis and detailed results of Legislative Assembly elections across Indian states, including Andhra Pradesh and Sikkim 2024.",
+  "path": "/stateresults"
+});
+
 
 const Stateresult = () => {
   const states = [
@@ -146,6 +159,43 @@ const Stateresult = () => {
                     </div>
                   </div>
                 </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* 2027 Assembly Hubs */}
+        <div className="mt-16">
+          <h2 className="text-3xl font-bold text-gray-800 mb-3 text-center">
+            Assembly Election 2027 Hubs
+          </h2>
+          <p className="text-gray-600 text-center max-w-3xl mx-auto mb-8">
+            Seat lists and 2022 results for the next assembly elections in Uttar
+            Pradesh, Punjab and Manipur. The 2027 schedule is not announced yet.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {ASSEMBLY_LIST.map((state) => (
+              <Link
+                key={state.stateSlug}
+                href={assemblyStatePath(state.stateSlug)}
+                className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-6 border border-gray-100"
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="text-xl font-bold text-gray-900 group-hover:text-blue-700">
+                    {state.state}
+                  </h3>
+                  <span className="text-xs font-semibold bg-blue-50 text-blue-700 px-3 py-1 rounded-full">
+                    2027
+                  </span>
+                </div>
+                <p className="text-sm text-gray-600 mb-4">
+                  {state.seats} seats · 2022 winner: {state.previous.largestParty}{" "}
+                  ({state.previous.largestPartySeats}) · turnout{" "}
+                  {formatPercent(state.previous.turnoutPct)}
+                </p>
+                <span className="text-blue-600 font-semibold text-sm">
+                  View {state.state} hub →
+                </span>
               </Link>
             ))}
           </div>

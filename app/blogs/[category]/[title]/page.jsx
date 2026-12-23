@@ -1,6 +1,9 @@
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getBlogs } from "@/app/lib/data";
+import { buildMetadata } from "@/app/lib/metadata";
+import { SITE_URL } from "@/app/lib/site";
 
 export const dynamicParams = true;
 
@@ -13,25 +16,25 @@ const generateBreadcrumbSchema = (category, title, blog) => ({
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://indiaelects.vercel.app"
+      "item": `${SITE_URL}`
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Blogs",
-      "item": "https://indiaelects.vercel.app/blogs"
+      "item": `${SITE_URL}/blogs`
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": category.charAt(0).toUpperCase() + category.slice(1),
-      "item": `https://indiaelects.vercel.app/blogs/${category}`
+      "item": `${SITE_URL}/blogs/${category}`
     },
     {
       "@type": "ListItem",
       "position": 4,
       "name": blog.title,
-      "item": `https://indiaelects.vercel.app/blogs/${category}/${title}`
+      "item": `${SITE_URL}/blogs/${category}/${title}`
     }
   ]
 });
@@ -39,21 +42,11 @@ const generateBreadcrumbSchema = (category, title, blog) => ({
 // Function to fetch blog data
 async function getBlogData(category, title) {
   try {
-    const res = await fetch("https://xanimewatcher.vercel.app/blogs.json");
-    if (!res.ok) {
-      throw new Error("Failed to fetch data");
-    }
-    const data = await res.json();
-
-    const blog = data.categories[category]?.find(
-      (b) => b.title.replace(/ /g, "-").toLowerCase() === title
+    const data = await getBlogs();
+    const blog = data.categories?.[category]?.find(
+      (b) => b.title.replace(/ /g, "-").toLowerCase() === title.toLowerCase()
     );
-
-    if (!blog) {
-      return null;
-    }
-
-    return blog;
+    return blog || null;
   } catch (error) {
     console.error("Error fetching blog data:", error.message);
     return null;
@@ -62,57 +55,28 @@ async function getBlogData(category, title) {
 
 // Function to generate metadata dynamically
 export async function generateMetadata({ params }) {
-  const { category, title } = params;
-
-  try {
-    const blog = await getBlogData(category, title);
-
-    if (blog) {
-      return {
-        title: `${blog.title} | India Elects`,
-        description:
-          blog.summary || `Read more about ${blog.title} on India Elects.`,
-        openGraph: {
-          title: `${blog.title} | India Elects`,
-          description:
-            blog.summary || `Read more about ${blog.title} on India Elects.`,
-          images: [blog.image],
-          url: `https://indiaelects.vercel.app/blogs/${category}/${title}`, // Update with your actual URL
-          type: "article",
-        },
-        twitter: {
-          card: "summary_large_image",
-          title: `${blog.title} | India Elects`,
-          description:
-            blog.summary || `Read more about ${blog.title} on India Elects.`,
-          image: blog.image,
-        },
-      };
-    }
-  } catch (err) {
-    console.error("Error generating metadata:", err.message);
+  const { category, title } = await params;
+  const blog = await getBlogData(category, title);
+  if (blog) {
+    return buildMetadata({
+      title: blog.title,
+      description: blog.summary || `Read more about ${blog.title} on India Elects.`,
+      path: `/blogs/${category}/${title}`,
+      image: blog.image,
+      type: "article",
+      publishedTime: blog.date,
+    });
   }
-
   return {
-    title: "Blog Post | India Elects",
+    title: "Blog Post Not Found | India Elects",
     description: "Read detailed and insightful blog posts on India Elects.",
-    openGraph: {
-      title: "Blog Post | India Elects",
-      description: "Read detailed and insightful blog posts on India Elects.",
-      image: "https://defaultimage.com/default.jpg", // Replace with a default image if available
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Blog Post | India Elects",
-      description: "Read detailed and insightful blog posts on India Elects.",
-      image: "https://defaultimage.com/default.jpg", // Replace with a default image if available
-    },
+    robots: { index: false, follow: true },
   };
 }
 
 // BlogPost Component
 const BlogPost = async ({ params }) => {
-  const { category, title } = params;
+  const { category, title } = await params;
 
   const blog = await getBlogData(category, title);
 
@@ -135,12 +99,12 @@ const BlogPost = async ({ params }) => {
       "name": "India Elects",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://indiaelects.vercel.app/logo.png"
+        "url": `${SITE_URL}/logo.png`
       }
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://indiaelects.vercel.app/blogs/${category}/${title}`
+      "@id": `${SITE_URL}/blogs/${category}/${title}`
     }
   };
 
@@ -148,9 +112,14 @@ const BlogPost = async ({ params }) => {
 
   return (
     <>
-      {/* JSON-LD Schema Markup */}
-      
-      
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
         {/* Header */}
         
@@ -262,7 +231,7 @@ const BlogPost = async ({ params }) => {
                 <h3 className="text-xl font-bold text-gray-900 mb-4">Share this article</h3>
                 <div className="flex space-x-4">
                   <a
-                    href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(blog.title)}&url=${encodeURIComponent(`https://indiaelects.vercel.app/blogs/${category}/${title}`)}`}
+                    href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(blog.title)}&url=${encodeURIComponent(`${SITE_URL}/blogs/${category}/${title}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-500 hover:bg-blue-600 transition-colors"
@@ -270,7 +239,7 @@ const BlogPost = async ({ params }) => {
                     Share on Twitter
                   </a>
                   <a
-                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://indiaelects.vercel.app/blogs/${category}/${title}`)}`}
+                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${SITE_URL}/blogs/${category}/${title}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition-colors"

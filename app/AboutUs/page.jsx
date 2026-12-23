@@ -1,5 +1,7 @@
 import Link from "next/link";
 import React from "react";
+import { SITE_URL } from "@/app/lib/site";
+import { buildMetadata } from "@/app/lib/metadata";
 
 // Schema markup for About Us page
 const aboutUsSchema = {
@@ -7,11 +9,11 @@ const aboutUsSchema = {
   "@type": "AboutPage",
   "name": "About India Elects",
   "description": "Welcome to India Elects, your premier destination for comprehensive election data and analysis in India.",
-  "url": "https://indiaelects.vercel.app/AboutUs",
+  "url": `${SITE_URL}/AboutUs`,
   "mainEntity": {
     "@type": "Organization",
     "name": "India Elects",
-    "url": "https://indiaelects.vercel.app",
+    "url": `${SITE_URL}`,
     "description": "Premier destination for comprehensive election data and analysis in India",
     "foundingDate": "2024",
     "knowsAbout": [
@@ -23,7 +25,7 @@ const aboutUsSchema = {
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "customer service",
-      "url": "https://indiaelects.vercel.app/ContactUs"
+      "url": `${SITE_URL}/ContactUs`
     }
   }
 };
@@ -36,22 +38,22 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://indiaelects.vercel.app"
+      "item": `${SITE_URL}`
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "About Us",
-      "item": "https://indiaelects.vercel.app/AboutUs"
+      "item": `${SITE_URL}/AboutUs`
     }
   ]
 };
 
-export const metadata = {
-  title: "About Us | India Elects",
-  description:
-    "Welcome to India Elects, your premier destination for comprehensive election data and analysis in India.",
-};
+export const metadata = buildMetadata({
+  "title": "About Us | India Elects",
+  "description": "Welcome to India Elects, your premier destination for comprehensive election data and analysis in India.",
+  "path": "/AboutUs"
+});
 const AboutUsPage = () => {
   return (
     <>

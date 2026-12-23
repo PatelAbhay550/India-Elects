@@ -1,5 +1,7 @@
 import Link from "next/link";
 import React from "react";
+import { SITE_URL } from "@/app/lib/site";
+import { buildMetadata } from "@/app/lib/metadata";
 
 // Schema markup for Blogs page
 const blogsSchema = {
@@ -7,13 +9,13 @@ const blogsSchema = {
   "@type": "Blog",
   "name": "India Elects Blog",
   "description": "Read about various topics around the country in concise and summarized manner. Explore your favorite topics related to politics and more.",
-  "url": "https://indiaelects.vercel.app/blogs",
+  "url": `${SITE_URL}/blogs`,
   "publisher": {
     "@type": "Organization",
     "name": "India Elects",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://indiaelects.vercel.app/logo.png"
+      "url": `${SITE_URL}/logo.png`
     }
   }
 };
@@ -26,22 +28,22 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://indiaelects.vercel.app"
+      "item": `${SITE_URL}`
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Blogs",
-      "item": "https://indiaelects.vercel.app/blogs"
+      "item": `${SITE_URL}/blogs`
     }
   ]
 };
 
-export const metadata = {
-  title: "Latest Blogs | India Elects",
-  description:
-    "Read about various topics around the country in concise and summarized manner. Explore your favorite topics related to politics and more.",
-};
+export const metadata = buildMetadata({
+  "title": "Latest Blogs | India Elects",
+  "description": "Read about various topics around the country in concise and summarized manner. Explore your favorite topics related to politics and more.",
+  "path": "/blogs"
+});
 
 const Blog = async () => {
   let data;

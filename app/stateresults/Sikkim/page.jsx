@@ -1,5 +1,8 @@
 import SikkimResults from "@/components/SikkimResults";
 import React from "react";
+import { SITE_URL } from "@/app/lib/site";
+import { buildMetadata } from "@/app/lib/metadata";
+import { getSikkim2024Results } from "@/app/lib/data";
 
 // Schema markup for Sikkim Assembly Results
 const sikkimResultsSchema = {
@@ -10,21 +13,21 @@ const sikkimResultsSchema = {
   "author": {
     "@type": "Organization",
     "name": "India Elects",
-    "url": "https://indiaelects.vercel.app"
+    "url": `${SITE_URL}`
   },
   "publisher": {
     "@type": "Organization",
     "name": "India Elects",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://indiaelects.vercel.app/logo.png"
+      "url": `${SITE_URL}/logo.png`
     }
   },
   "datePublished": "2024-06-02",
   "dateModified": "2024-06-04",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://indiaelects.vercel.app/stateresults/Sikkim"
+    "@id": `${SITE_URL}/stateresults/Sikkim`
   },
   "articleSection": "Election Results",
   "keywords": ["Sikkim Elections 2024", "Sikkim Assembly Results", "Legislative Assembly", "Constituency Results", "Himalayan state elections"],
@@ -51,41 +54,35 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://indiaelects.vercel.app"
+      "item": `${SITE_URL}`
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "State Results",
-      "item": "https://indiaelects.vercel.app/stateresults"
+      "item": `${SITE_URL}/stateresults`
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "Sikkim Results",
-      "item": "https://indiaelects.vercel.app/stateresults/Sikkim"
+      "item": `${SITE_URL}/stateresults/Sikkim`
     }
   ]
 };
 
-export const metadata = {
-  title: "Sikkim 2024 Legislative Assembly Result | India Elects",
-  description:
-    "Get constituency wise result of Sikkim 2024 Legislative Assembly, comprehensive information in form of Charts, tables.",
-};
+export const metadata = buildMetadata({
+  "title": "Sikkim 2024 Legislative Assembly Result | India Elects",
+  "description": "Get constituency wise result of Sikkim 2024 Legislative Assembly, comprehensive information in form of charts and tables.",
+  "path": "/stateresults/Sikkim"
+});
 
 const Sikkim = async () => {
   let data;
   let error;
 
   try {
-    const res = await fetch("http://indiaelects.vercel.app/api/sikkimresult", {
-      next: { revalidate: 3660000000000 }, // Revalidate cache every hour
-    });
-    if (!res.ok) {
-      throw new Error("Failed to fetch data");
-    }
-    data = await res.json();
+    data = await getSikkim2024Results();
   } catch (err) {
     error = err.message;
   }

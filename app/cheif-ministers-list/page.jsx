@@ -1,5 +1,7 @@
 import Link from "next/link";
 import React from "react";
+import { SITE_URL } from "@/app/lib/site";
+import { buildMetadata } from "@/app/lib/metadata";
 
 // Schema markup for Chief Ministers page
 const chiefMinistersSchema = {
@@ -10,21 +12,21 @@ const chiefMinistersSchema = {
   "author": {
     "@type": "Organization",
     "name": "India Elects",
-    "url": "https://indiaelects.vercel.app"
+    "url": `${SITE_URL}`
   },
   "publisher": {
     "@type": "Organization",
     "name": "India Elects",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://indiaelects.vercel.app/logo.png"
+      "url": `${SITE_URL}/logo.png`
     }
   },
   "datePublished": "2024-01-01",
   "dateModified": "2024-12-01",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://indiaelects.vercel.app/cheif-ministers-list"
+    "@id": `${SITE_URL}/cheif-ministers-list`
   },
   "articleSection": "Politics",
   "keywords": ["Chief Ministers of India", "Indian Chief Ministers", "State Chief Ministers", "Chief Ministers list", "India government leaders", "state governance India", "political leaders India"]
@@ -38,13 +40,13 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://indiaelects.vercel.app"
+      "item": `${SITE_URL}`
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Chief Ministers of India",
-      "item": "https://indiaelects.vercel.app/cheif-ministers-list"
+      "item": `${SITE_URL}/cheif-ministers-list`
     }
   ]
 };
@@ -72,20 +74,20 @@ const faqSchema = {
   ]
 };
 
-export const metadata = {
-  title: "Chief Ministers of India List | India Elects",
-  description:
-    "List of Chief Ministers of Indian states with their respective states.",
-  keywords: [
+export const metadata = buildMetadata({
+  "title": "Chief Ministers of India List | India Elects",
+  "description": "List of Chief Ministers of Indian states with their respective states.",
+  "path": "/cheif-ministers-list",
+  "keywords": [
     "Chief Ministers of India",
     "Indian Chief Ministers",
     "State Chief Ministers",
     "Chief Ministers list",
     "India government leaders",
     "state governance India",
-    "political leaders India",
-  ],
-};
+    "political leaders India"
+  ]
+});
 
 const ChiefMinisters = async () => {
   let data;
