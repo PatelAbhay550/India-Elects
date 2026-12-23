@@ -26,6 +26,13 @@ function descriptionFor(state) {
   return `${state.state} Assembly Election 2027: all ${state.seats} seats with 2022 winner, party, margin and turnout, plus party-wise 2022 results.`;
 }
 
+function seatSummaryFor(state) {
+  const hasTurnout = state.constituencies.some((c) => c.turnout != null);
+  return hasTurnout
+    ? `All ${state.seats} assembly seats, with the ${state.previous.year} winner, party, margin and turnout for each constituency.`
+    : `All ${state.seats} assembly seats, with the ${state.previous.year} winner, party and margin for each constituency, and the state turnout.`;
+}
+
 export async function generateMetadata({ params }) {
   const { state: stateSlug } = await params;
   const state = getAssemblyState(stateSlug);
@@ -129,8 +136,7 @@ export default async function AssemblyStatePage({ params }) {
               {state.state} Assembly Election {ASSEMBLY_YEAR}
             </h1>
             <p className="text-lg text-blue-100 max-w-3xl">
-              All {state.seats} assembly seats, with the {previous.year} winner,
-              party, margin and turnout for each constituency.
+              {seatSummaryFor(state)}
             </p>
           </div>
         </header>

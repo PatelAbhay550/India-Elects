@@ -12,13 +12,13 @@ import Footer from "@/components/footer";
 const PATH = "/assembly";
 
 export const metadata = buildMetadata({
-  title: "Assembly Election 2027 Hubs: UP, Punjab, Manipur | India Elects",
+  title: "Assembly Election 2027 Hubs: 5 States, Seat Lists & Results | India Elects",
   description:
-    "2027 Assembly election hubs for Uttar Pradesh, Punjab and Manipur: all seats with 2022 winners, margins, turnout and party-wise results.",
+    "2027 Assembly election hubs for Uttar Pradesh, Punjab, Manipur, Goa and Uttarakhand: all seats with 2022 winners, margins, turnout and party-wise results.",
   path: PATH,
   image: ogImageUrl({
     title: "Assembly Election 2027 Hubs",
-    subtitle: "Uttar Pradesh · Punjab · Manipur",
+    subtitle: "Uttar Pradesh · Punjab · Manipur · Goa · Uttarakhand",
   }),
   keywords: [
     "assembly election 2027",
@@ -36,7 +36,7 @@ const schema = {
   name: "Assembly Election 2027 Hubs",
   url: `${SITE_URL}${PATH}`,
   description:
-    "2027 Assembly election hubs for Uttar Pradesh, Punjab and Manipur with 2022 constituency-wise results.",
+    "2027 Assembly election hubs for Uttar Pradesh, Punjab, Manipur, Goa and Uttarakhand with 2022 constituency-wise results.",
   inLanguage: "en-IN",
   isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
   hasPart: ASSEMBLY_LIST.map((state) => {
@@ -68,8 +68,8 @@ export default function AssemblyIndexPage() {
             </h1>
             <p className="text-lg text-blue-100 max-w-3xl">
               Seat lists, 2022 results and party-wise data for the next
-              Legislative Assembly elections in Uttar Pradesh, Punjab and
-              Manipur.
+              Legislative Assembly elections in Uttar Pradesh, Punjab, Manipur,
+              Goa and Uttarakhand.
             </p>
             <p className="mt-4 text-sm text-blue-100">
               The Election Commission of India has not announced the 2027
@@ -80,7 +80,7 @@ export default function AssemblyIndexPage() {
         </section>
 
         <div className="container mx-auto px-4 py-10 md:py-14">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {ASSEMBLY_LIST.map((state) => (
               <Link
                 key={state.stateSlug}

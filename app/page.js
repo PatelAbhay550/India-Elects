@@ -111,7 +111,7 @@ const HomePage = async () => {
   const menuItems = [
     {
       title: "Assembly Election 2027",
-      description: "Uttar Pradesh, Punjab and Manipur 2027 hubs with 2022 seat-wise results",
+      description: "Uttar Pradesh, Punjab, Manipur, Goa and Uttarakhand 2027 hubs with 2022 seat-wise results",
       href: "/assembly",
       icon: "🗳️",
       gradient: "from-cyan-500 to-blue-600"

@@ -1,6 +1,8 @@
 import uttarPradesh from "@/app/data/assembly/uttar-pradesh.json";
 import punjab from "@/app/data/assembly/punjab.json";
 import manipur from "@/app/data/assembly/manipur.json";
+import goa from "@/app/data/assembly/goa.json";
+import uttarakhand from "@/app/data/assembly/uttarakhand.json";
 
 // Verified 2022 constituency results and 2027 seat lists for the assembly
 // hubs. Source notes live in each data file and are shown on the pages.
@@ -8,9 +10,11 @@ export const ASSEMBLY_STATES = {
   "uttar-pradesh": uttarPradesh,
   punjab,
   manipur,
+  goa,
+  uttarakhand,
 };
 
-export const ASSEMBLY_LIST = [uttarPradesh, punjab, manipur];
+export const ASSEMBLY_LIST = [uttarPradesh, punjab, manipur, goa, uttarakhand];
 
 export const ASSEMBLY_YEAR = 2027;
 

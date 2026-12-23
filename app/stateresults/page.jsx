@@ -171,7 +171,8 @@ const Stateresult = () => {
           </h2>
           <p className="text-gray-600 text-center max-w-3xl mx-auto mb-8">
             Seat lists and 2022 results for the next assembly elections in Uttar
-            Pradesh, Punjab and Manipur. The 2027 schedule is not announced yet.
+            Pradesh, Punjab, Manipur, Goa and Uttarakhand. The 2027 schedule is
+            not announced yet.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {ASSEMBLY_LIST.map((state) => (
