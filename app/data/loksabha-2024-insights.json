@@ -1,0 +1,1879 @@
+{
+  "nagina": {
+    "slug": "nagina",
+    "name": "Nagina",
+    "state": "Uttar Pradesh",
+    "stateSlug": "uttar-pradesh",
+    "stateCode": "S24",
+    "constNo": 5,
+    "reserved": "SC",
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Nagina_Lok_Sabha_constituency",
+    "oneindiaUrl": "https://www.oneindia.com/lok-sabha-elections/uttar-pradesh/nagina/",
+    "turnout": {
+      "pct": 60.87,
+      "votes": 1001303
+    },
+    "candidates": [
+      {
+        "name": "Chandrashekhar Azad",
+        "party": "Aazad Samaj Party (Kanshi Ram)",
+        "votes": 512552,
+        "pct": 51.19,
+        "isWinner": true
+      },
+      {
+        "name": "Om Kumar",
+        "party": "Bharatiya Janata Party",
+        "votes": 361079,
+        "pct": 36.06,
+        "isWinner": false
+      },
+      {
+        "name": "Manoj Kumar",
+        "party": "Samajwadi Party",
+        "votes": 102374,
+        "pct": 10.22,
+        "isWinner": false
+      },
+      {
+        "name": "Surendra Pal Singh",
+        "party": "Bahujan Samaj Party",
+        "votes": 13272,
+        "pct": 1.33,
+        "isWinner": false
+      },
+      {
+        "name": "NOTA",
+        "party": "None of the Above",
+        "votes": 5307,
+        "pct": 0.53,
+        "isWinner": false
+      },
+      {
+        "name": "Jogendra",
+        "party": "Independent",
+        "votes": 4518,
+        "pct": 0.45,
+        "isWinner": false
+      },
+      {
+        "name": "Sanjeev Kumar",
+        "party": "Independent",
+        "votes": 2201,
+        "pct": 0.22,
+        "isWinner": false
+      }
+    ],
+    "past": [
+      {
+        "year": 2019,
+        "winner": {
+          "name": "Girish Chandra Jatav",
+          "party": "Bahujan Samaj Party",
+          "votes": 568378,
+          "pct": 56.29
+        },
+        "runnerUp": {
+          "name": "Yashwant Singh",
+          "party": "Bharatiya Janata Party",
+          "votes": 401546,
+          "pct": 39.77
+        },
+        "margin": 166832,
+        "turnout": {
+          "pct": 63.64,
+          "votes": 1009456
+        }
+      },
+      {
+        "year": 2014,
+        "winner": {
+          "name": "Yashwant Singh",
+          "party": "Bharatiya Janata Party",
+          "votes": 367825,
+          "pct": 39.02
+        },
+        "runnerUp": {
+          "name": "Yashvir Singh",
+          "party": "Samajwadi Party",
+          "votes": 275435,
+          "pct": 29.22
+        },
+        "margin": 92390,
+        "turnout": {
+          "pct": 63.12,
+          "votes": 942625
+        }
+      }
+    ],
+    "assemblySegments": [
+      {
+        "no": 17,
+        "name": "Najibabad",
+        "district": "Bijnor",
+        "reserved": "General"
+      },
+      {
+        "no": 18,
+        "name": "Nagina",
+        "district": "Bijnor",
+        "reserved": "SC"
+      },
+      {
+        "no": 20,
+        "name": "Dhampur",
+        "district": "Bijnor",
+        "reserved": "General"
+      },
+      {
+        "no": 21,
+        "name": "Nehtaur",
+        "district": "Bijnor",
+        "reserved": "SC"
+      },
+      {
+        "no": 24,
+        "name": "Noorpur",
+        "district": "Bijnor",
+        "reserved": "General"
+      }
+    ],
+    "nearby": [
+      {
+        "constituency": "Bijnor",
+        "slug": "bijnor",
+        "winner": "Chandan Chauhan",
+        "party": "Rashtriya Lok Dal",
+        "margin": 37508
+      },
+      {
+        "constituency": "Moradabad",
+        "slug": "moradabad",
+        "winner": "Ruchi Vira",
+        "party": "Samajwadi Party",
+        "margin": 105762
+      },
+      {
+        "constituency": "Muzaffarnagar",
+        "slug": "muzaffarnagar",
+        "winner": "Harendra Singh Malik",
+        "party": "Samajwadi Party",
+        "margin": 24672
+      }
+    ]
+  },
+  "moradabad": {
+    "slug": "moradabad",
+    "name": "Moradabad",
+    "state": "Uttar Pradesh",
+    "stateSlug": "uttar-pradesh",
+    "stateCode": "S24",
+    "constNo": 6,
+    "reserved": "General",
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Moradabad_Lok_Sabha_constituency",
+    "oneindiaUrl": "https://www.oneindia.com/lok-sabha-elections/uttar-pradesh/moradabad/",
+    "turnout": {
+      "pct": 62.3,
+      "votes": 1283185
+    },
+    "candidates": [
+      {
+        "name": "Ruchi Vira",
+        "party": "Samajwadi Party",
+        "votes": 637363,
+        "pct": 49.67,
+        "isWinner": true
+      },
+      {
+        "name": "Kunwar Sarvesh Kumar",
+        "party": "Bharatiya Janata Party",
+        "votes": 531601,
+        "pct": 41.43,
+        "isWinner": false
+      },
+      {
+        "name": "Mohd. Irfan Saifi",
+        "party": "Bahujan Samaj Party",
+        "votes": 92313,
+        "pct": 7.19,
+        "isWinner": false
+      },
+      {
+        "name": "NOTA",
+        "party": "None of the Above",
+        "votes": 5824,
+        "pct": 0.45,
+        "isWinner": false
+      },
+      {
+        "name": "Ajay Yadav",
+        "party": "Apna Haq Party",
+        "votes": 4094,
+        "pct": 0.32,
+        "isWinner": false
+      },
+      {
+        "name": "Musharrat Husain",
+        "party": "Independent",
+        "votes": 2583,
+        "pct": 0.2,
+        "isWinner": false
+      },
+      {
+        "name": "Sadhna Singh",
+        "party": "Independent",
+        "votes": 2296,
+        "pct": 0.18,
+        "isWinner": false
+      },
+      {
+        "name": "Mohd Jamshed",
+        "party": "Independent",
+        "votes": 1719,
+        "pct": 0.13,
+        "isWinner": false
+      },
+      {
+        "name": "Onkar Singh",
+        "party": "Bharatiya Bahujan Samta Party",
+        "votes": 1459,
+        "pct": 0.11,
+        "isWinner": false
+      },
+      {
+        "name": "Shakil Ahmed",
+        "party": "Samata Party",
+        "votes": 1356,
+        "pct": 0.11,
+        "isWinner": false
+      },
+      {
+        "name": "Amarjeet Singh Jatav",
+        "party": "Independent",
+        "votes": 952,
+        "pct": 0.07,
+        "isWinner": false
+      },
+      {
+        "name": "Har Kishore Singh",
+        "party": "Socialist Unity Centre of India (Communist)",
+        "votes": 940,
+        "pct": 0.07,
+        "isWinner": false
+      },
+      {
+        "name": "Gangaram Sharma",
+        "party": "Rashtriya Congress (J) Party",
+        "votes": 685,
+        "pct": 0.05,
+        "isWinner": false
+      }
+    ],
+    "past": [
+      {
+        "year": 2019,
+        "winner": {
+          "name": "S. T. Hasan",
+          "party": "Samajwadi Party",
+          "votes": 649416,
+          "pct": 50.65
+        },
+        "runnerUp": {
+          "name": "Kunwar Sarvesh Kumar Singh",
+          "party": "Bharatiya Janata Party",
+          "votes": 551538,
+          "pct": 43.01
+        },
+        "margin": 97878,
+        "turnout": {
+          "pct": 65.45,
+          "votes": 1282206
+        }
+      },
+      {
+        "year": 2014,
+        "winner": {
+          "name": "Kunwar Sarvesh Kumar Singh",
+          "party": "Bharatiya Janata Party",
+          "votes": 485224,
+          "pct": 43.01
+        },
+        "runnerUp": {
+          "name": "S. T. Hasan",
+          "party": "Samajwadi Party",
+          "votes": 397720,
+          "pct": 35.26
+        },
+        "margin": 87504,
+        "turnout": {
+          "pct": 63.66,
+          "votes": 1127965
+        }
+      }
+    ],
+    "assemblySegments": [
+      {
+        "no": 19,
+        "name": "Barhapur",
+        "district": "Bijnor",
+        "reserved": "General"
+      },
+      {
+        "no": 25,
+        "name": "Kanth",
+        "district": "Moradabad",
+        "reserved": "General"
+      },
+      {
+        "no": 26,
+        "name": "Thakurdwara",
+        "district": "Moradabad",
+        "reserved": "General"
+      },
+      {
+        "no": 27,
+        "name": "Moradabad Rural",
+        "district": "Moradabad",
+        "reserved": "General"
+      },
+      {
+        "no": 28,
+        "name": "Moradabad Nagar",
+        "district": "Moradabad",
+        "reserved": "General"
+      }
+    ],
+    "nearby": [
+      {
+        "constituency": "Nagina",
+        "slug": "nagina",
+        "winner": "Chandrashekhar",
+        "party": "Aazad Samaj Party (Kanshi Ram)",
+        "margin": 151473
+      },
+      {
+        "constituency": "Bijnor",
+        "slug": "bijnor",
+        "winner": "Chandan Chauhan",
+        "party": "Rashtriya Lok Dal",
+        "margin": 37508
+      },
+      {
+        "constituency": "Rampur",
+        "slug": "rampur",
+        "winner": "Mohibbullah",
+        "party": "Samajwadi Party",
+        "margin": 87434
+      }
+    ]
+  },
+  "siwan": {
+    "slug": "siwan",
+    "name": "Siwan",
+    "state": "Bihar",
+    "stateSlug": "bihar",
+    "stateCode": "S04",
+    "constNo": 18,
+    "reserved": "General",
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Siwan_Lok_Sabha_constituency",
+    "oneindiaUrl": "https://www.oneindia.com/lok-sabha-elections/bihar/siwan/",
+    "turnout": {
+      "pct": 52.48,
+      "votes": 998204
+    },
+    "candidates": [
+      {
+        "name": "Vijayalakshmi Devi",
+        "party": "Janata Dal (United)",
+        "votes": 386508,
+        "pct": 38.73,
+        "isWinner": true
+      },
+      {
+        "name": "Hena Shahab",
+        "party": "Independent",
+        "votes": 293651,
+        "pct": 29.42,
+        "isWinner": false
+      },
+      {
+        "name": "Awadh Bihari Choudhary",
+        "party": "Rashtriya Janata Dal",
+        "votes": 198823,
+        "pct": 19.92,
+        "isWinner": false
+      },
+      {
+        "name": "NOTA",
+        "party": "None of the Above",
+        "votes": 26964,
+        "pct": 2.7,
+        "isWinner": false
+      },
+      {
+        "name": "Satyendra Kushwaha",
+        "party": "Independent",
+        "votes": 21565,
+        "pct": 2.16,
+        "isWinner": false
+      },
+      {
+        "name": "Jeewan Kumar",
+        "party": "Independent",
+        "votes": 18590,
+        "pct": 1.86,
+        "isWinner": false
+      },
+      {
+        "name": "Dilip Ku Singh",
+        "party": "Bahujan Samaj Party",
+        "votes": 12112,
+        "pct": 1.21,
+        "isWinner": false
+      },
+      {
+        "name": "Sanjay Kumar Sah",
+        "party": "Bhartiya Lok Nayak Party",
+        "votes": 8879,
+        "pct": 0.89,
+        "isWinner": false
+      },
+      {
+        "name": "Dr. Ravindra Nath Shukla",
+        "party": "Independent",
+        "votes": 8693,
+        "pct": 0.87,
+        "isWinner": false
+      },
+      {
+        "name": "Devkant Mishra",
+        "party": "Independent",
+        "votes": 6181,
+        "pct": 0.62,
+        "isWinner": false
+      },
+      {
+        "name": "Pramod Kumar",
+        "party": "Independent",
+        "votes": 5668,
+        "pct": 0.57,
+        "isWinner": false
+      },
+      {
+        "name": "Prakash Mani Tiwari",
+        "party": "Independent",
+        "votes": 4509,
+        "pct": 0.45,
+        "isWinner": false
+      },
+      {
+        "name": "Mahendra Singh Alias Mahendra Rai",
+        "party": "Independent",
+        "votes": 3922,
+        "pct": 0.39,
+        "isWinner": false
+      },
+      {
+        "name": "Dilip Kumar Singh",
+        "party": "Independent",
+        "votes": 1953,
+        "pct": 0.2,
+        "isWinner": false
+      }
+    ],
+    "past": [
+      {
+        "year": 2019,
+        "winner": {
+          "name": "Kavita Singh",
+          "party": "Janata Dal (United)",
+          "votes": 448473,
+          "pct": 45.54
+        },
+        "runnerUp": {
+          "name": "Hena Shahab",
+          "party": "Rashtriya Janata Dal",
+          "votes": 331515,
+          "pct": 33.66
+        },
+        "margin": 116958,
+        "turnout": {
+          "pct": 54.73,
+          "votes": 984850
+        }
+      },
+      {
+        "year": 2014,
+        "winner": {
+          "name": "Om Prakash Yadav",
+          "party": "Bharatiya Janata Party",
+          "votes": 372670,
+          "pct": 42.16
+        },
+        "runnerUp": {
+          "name": "Hena Shahab",
+          "party": "Rashtriya Janata Dal",
+          "votes": 258823,
+          "pct": 29.28
+        },
+        "margin": 113847,
+        "turnout": {
+          "pct": 56.53,
+          "votes": 884021
+        }
+      }
+    ],
+    "assemblySegments": [
+      {
+        "no": 105,
+        "name": "Siwan",
+        "district": "Siwan",
+        "reserved": "General"
+      },
+      {
+        "no": 106,
+        "name": "Ziradei",
+        "district": "Siwan",
+        "reserved": "General"
+      },
+      {
+        "no": 107,
+        "name": "Darauli",
+        "district": "Siwan",
+        "reserved": "SC"
+      },
+      {
+        "no": 108,
+        "name": "Raghunathpur",
+        "district": "Siwan",
+        "reserved": "General"
+      },
+      {
+        "no": 109,
+        "name": "Daraunda",
+        "district": "Siwan",
+        "reserved": "General"
+      },
+      {
+        "no": 110,
+        "name": "Barharia",
+        "district": "Siwan",
+        "reserved": "General"
+      }
+    ],
+    "nearby": [
+      {
+        "constituency": "Gopalganj",
+        "slug": "gopalganj",
+        "winner": "Dr. Alok Kumar Suman",
+        "party": "Janata Dal (United)",
+        "margin": 127180
+      },
+      {
+        "constituency": "Maharajganj",
+        "slug": "maharajganj",
+        "winner": "Janardan Singh \"Sigriwal\"",
+        "party": "Bharatiya Janata Party",
+        "margin": 102651
+      },
+      {
+        "constituency": "Saran",
+        "slug": "saran",
+        "winner": "Rajiv Pratap Rudy",
+        "party": "Bharatiya Janata Party",
+        "margin": 13661
+      }
+    ]
+  },
+  "saharanpur": {
+    "slug": "saharanpur",
+    "name": "Saharanpur",
+    "state": "Uttar Pradesh",
+    "stateSlug": "uttar-pradesh",
+    "stateCode": "S24",
+    "constNo": 1,
+    "reserved": "General",
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Saharanpur_Lok_Sabha_constituency",
+    "oneindiaUrl": "https://www.oneindia.com/lok-sabha-elections/uttar-pradesh/saharanpur/",
+    "turnout": {
+      "pct": 66.26,
+      "votes": 1229455
+    },
+    "candidates": [
+      {
+        "name": "Imran Masood",
+        "party": "Indian National Congress",
+        "votes": 547967,
+        "pct": 44.57,
+        "isWinner": true
+      },
+      {
+        "name": "Raghav Lakhanpal",
+        "party": "Bharatiya Janata Party",
+        "votes": 483425,
+        "pct": 39.32,
+        "isWinner": false
+      },
+      {
+        "name": "Majid Ali",
+        "party": "Bahujan Samaj Party",
+        "votes": 180353,
+        "pct": 14.67,
+        "isWinner": false
+      },
+      {
+        "name": "Mohd Inam",
+        "party": "Akhil Bhartiya Parivar Party",
+        "votes": 5400,
+        "pct": 0.44,
+        "isWinner": false
+      },
+      {
+        "name": "NOTA",
+        "party": "None of the Above",
+        "votes": 4566,
+        "pct": 0.37,
+        "isWinner": false
+      },
+      {
+        "name": "Shabnam",
+        "party": "Independent",
+        "votes": 2373,
+        "pct": 0.19,
+        "isWinner": false
+      },
+      {
+        "name": "Shahbaj",
+        "party": "Independent",
+        "votes": 1698,
+        "pct": 0.14,
+        "isWinner": false
+      },
+      {
+        "name": "Rashid Khan",
+        "party": "Independent",
+        "votes": 1230,
+        "pct": 0.1,
+        "isWinner": false
+      },
+      {
+        "name": "Tasmeem Bano",
+        "party": "Independent",
+        "votes": 885,
+        "pct": 0.07,
+        "isWinner": false
+      },
+      {
+        "name": "Rajkumar",
+        "party": "Independent",
+        "votes": 813,
+        "pct": 0.07,
+        "isWinner": false
+      },
+      {
+        "name": "Kamran",
+        "party": "Independent",
+        "votes": 745,
+        "pct": 0.06,
+        "isWinner": false
+      }
+    ],
+    "past": [
+      {
+        "year": 2019,
+        "winner": {
+          "name": "Haji Fazlur Rehman",
+          "party": "Bahujan Samaj Party",
+          "votes": 514139,
+          "pct": 41.72
+        },
+        "runnerUp": {
+          "name": "Raghav Lakhanpal",
+          "party": "Bharatiya Janata Party",
+          "votes": 491722,
+          "pct": 39.9
+        },
+        "margin": 22417,
+        "turnout": {
+          "pct": 70.83,
+          "votes": 1223348
+        }
+      },
+      {
+        "year": 2014,
+        "winner": {
+          "name": "Raghav Lakhanpal",
+          "party": "Bharatiya Janata Party",
+          "votes": 472999,
+          "pct": 39.59
+        },
+        "runnerUp": {
+          "name": "Imran Masood",
+          "party": "Indian National Congress",
+          "votes": 407909,
+          "pct": 34.14
+        },
+        "margin": 65090,
+        "turnout": {
+          "pct": 74.26,
+          "votes": 1194649
+        }
+      }
+    ],
+    "assemblySegments": [
+      {
+        "no": 1,
+        "name": "Behat",
+        "district": "Saharanpur",
+        "reserved": "General"
+      },
+      {
+        "no": 3,
+        "name": "Saharanpur Nagar",
+        "district": "Saharanpur",
+        "reserved": "General"
+      },
+      {
+        "no": 4,
+        "name": "Saharanpur Dehat",
+        "district": "Saharanpur",
+        "reserved": "General"
+      },
+      {
+        "no": 5,
+        "name": "Deoband",
+        "district": "Saharanpur",
+        "reserved": "General"
+      },
+      {
+        "no": 6,
+        "name": "Rampur Maniharan",
+        "district": "Saharanpur",
+        "reserved": "SC"
+      }
+    ],
+    "nearby": [
+      {
+        "constituency": "Kairana",
+        "slug": "kairana",
+        "winner": "Iqra Choudhary",
+        "party": "Samajwadi Party",
+        "margin": 69116
+      },
+      {
+        "constituency": "Muzaffarnagar",
+        "slug": "muzaffarnagar",
+        "winner": "Harendra Singh Malik",
+        "party": "Samajwadi Party",
+        "margin": 24672
+      }
+    ]
+  },
+  "kannauj": {
+    "slug": "kannauj",
+    "name": "Kannauj",
+    "state": "Uttar Pradesh",
+    "stateSlug": "uttar-pradesh",
+    "stateCode": "S24",
+    "constNo": 42,
+    "reserved": "General",
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Kannauj_Lok_Sabha_constituency",
+    "oneindiaUrl": "https://www.oneindia.com/lok-sabha-elections/uttar-pradesh/kannauj/",
+    "turnout": {
+      "pct": 61.23,
+      "votes": 1217833
+    },
+    "candidates": [
+      {
+        "name": "Akhilesh Yadav",
+        "party": "Samajwadi Party",
+        "votes": 642292,
+        "pct": 52.74,
+        "isWinner": true
+      },
+      {
+        "name": "Subrat Pathak",
+        "party": "Bharatiya Janata Party",
+        "votes": 471370,
+        "pct": 38.71,
+        "isWinner": false
+      },
+      {
+        "name": "Imran Bin Zafar",
+        "party": "Bahujan Samaj Party",
+        "votes": 81639,
+        "pct": 6.7,
+        "isWinner": false
+      },
+      {
+        "name": "NOTA",
+        "party": "None of the Above",
+        "votes": 4818,
+        "pct": 0.4,
+        "isWinner": false
+      },
+      {
+        "name": "Alok Verma",
+        "party": "Rashtriya Shoshit Samaj Party",
+        "votes": 4492,
+        "pct": 0.37,
+        "isWinner": false
+      },
+      {
+        "name": "Lalit Kumari",
+        "party": "Independent",
+        "votes": 3267,
+        "pct": 0.27,
+        "isWinner": false
+      },
+      {
+        "name": "Sinod Kumar",
+        "party": "Independent",
+        "votes": 1733,
+        "pct": 0.14,
+        "isWinner": false
+      },
+      {
+        "name": "Raj Katheria",
+        "party": "Independent",
+        "votes": 1464,
+        "pct": 0.12,
+        "isWinner": false
+      },
+      {
+        "name": "Bhanu Pratap Singh Dohre",
+        "party": "Independent",
+        "votes": 1432,
+        "pct": 0.12,
+        "isWinner": false
+      },
+      {
+        "name": "Shailendra Kumar",
+        "party": "Bharatiya Kisan Parivartan Party",
+        "votes": 1151,
+        "pct": 0.09,
+        "isWinner": false
+      },
+      {
+        "name": "Yadvendra Kishor",
+        "party": "Independent",
+        "votes": 1062,
+        "pct": 0.09,
+        "isWinner": false
+      },
+      {
+        "name": "Subhash Chandra",
+        "party": "All India Forward Bloc",
+        "votes": 801,
+        "pct": 0.07,
+        "isWinner": false
+      },
+      {
+        "name": "Sunil",
+        "party": "Bhartiya Shakti Chetna Party",
+        "votes": 739,
+        "pct": 0.06,
+        "isWinner": false
+      },
+      {
+        "name": "Pramod Kumar Yadav",
+        "party": "Bhartiya Krishak Dal",
+        "votes": 560,
+        "pct": 0.05,
+        "isWinner": false
+      },
+      {
+        "name": "Purushottam Tiwari",
+        "party": "Independent",
+        "votes": 543,
+        "pct": 0.04,
+        "isWinner": false
+      },
+      {
+        "name": "Irfan Ali",
+        "party": "Independent",
+        "votes": 470,
+        "pct": 0.04,
+        "isWinner": false
+      }
+    ],
+    "past": [
+      {
+        "year": 2019,
+        "winner": {
+          "name": "Subrat Pathak",
+          "party": "Bharatiya Janata Party",
+          "votes": 563087,
+          "pct": 49.37
+        },
+        "runnerUp": {
+          "name": "Dimple Yadav",
+          "party": "Samajwadi Party",
+          "votes": 550734,
+          "pct": 48.29
+        },
+        "margin": 12353,
+        "turnout": {
+          "pct": 60.86,
+          "votes": 1140985
+        }
+      },
+      {
+        "year": 2014,
+        "winner": {
+          "name": "Dimple Yadav",
+          "party": "Samajwadi Party",
+          "votes": 489164,
+          "pct": 43.89
+        },
+        "runnerUp": {
+          "name": "Subrat Pathak",
+          "party": "Bharatiya Janata Party",
+          "votes": 469256,
+          "pct": 42.11
+        },
+        "margin": 19908,
+        "turnout": {
+          "pct": 61.62,
+          "votes": 1114576
+        }
+      }
+    ],
+    "assemblySegments": [
+      {
+        "no": 196,
+        "name": "Chhibramau",
+        "district": "Kannauj",
+        "reserved": "General"
+      },
+      {
+        "no": 197,
+        "name": "Tirwa",
+        "district": "Kannauj",
+        "reserved": "General"
+      },
+      {
+        "no": 198,
+        "name": "Kannauj",
+        "district": "Kannauj",
+        "reserved": "SC"
+      },
+      {
+        "no": 202,
+        "name": "Bidhuna",
+        "district": "Auraiya",
+        "reserved": "General"
+      },
+      {
+        "no": 205,
+        "name": "Rasulabad",
+        "district": "Kanpur Dehat",
+        "reserved": "SC"
+      }
+    ],
+    "nearby": [
+      {
+        "constituency": "Etawah",
+        "slug": "etawah",
+        "winner": "Jitendra Kumar Dohare",
+        "party": "Samajwadi Party",
+        "margin": 58419
+      },
+      {
+        "constituency": "Farrukhabad",
+        "slug": "farrukhabad",
+        "winner": "Mukesh Rajput",
+        "party": "Bharatiya Janata Party",
+        "margin": 2678
+      },
+      {
+        "constituency": "Kanpur",
+        "slug": "kanpur",
+        "winner": "Ramesh Awasthi",
+        "party": "Bharatiya Janata Party",
+        "margin": 20968
+      }
+    ]
+  },
+  "jabalpur": {
+    "slug": "jabalpur",
+    "name": "Jabalpur",
+    "state": "Madhya Pradesh",
+    "stateSlug": "madhya-pradesh",
+    "stateCode": "S12",
+    "constNo": 13,
+    "reserved": "General",
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Jabalpur_Lok_Sabha_constituency",
+    "oneindiaUrl": "https://www.oneindia.com/lok-sabha-elections/madhya-pradesh/jabalpur/",
+    "turnout": {
+      "pct": 61,
+      "votes": 1156722
+    },
+    "candidates": [
+      {
+        "name": "Ashish Dubey",
+        "party": "Bharatiya Janata Party",
+        "votes": 790133,
+        "pct": 68.2,
+        "isWinner": true
+      },
+      {
+        "name": "Dinesh Yadav",
+        "party": "Indian National Congress",
+        "votes": 303459,
+        "pct": 26.19,
+        "isWinner": false
+      },
+      {
+        "name": "Rakesh Choudhary",
+        "party": "Bahujan Samaj Party",
+        "votes": 21416,
+        "pct": 1.85,
+        "isWinner": false
+      },
+      {
+        "name": "Foji Vijay Haldkar (ex-army)",
+        "party": "Independent",
+        "votes": 7043,
+        "pct": 0.61,
+        "isWinner": false
+      },
+      {
+        "name": "Mahaveer Jain",
+        "party": "Independent",
+        "votes": 6468,
+        "pct": 0.56,
+        "isWinner": false
+      },
+      {
+        "name": "NOTA",
+        "party": "None of the Above",
+        "votes": 4986,
+        "pct": 0.43,
+        "isWinner": false
+      },
+      {
+        "name": "Advocate Uday Kumar Sahu",
+        "party": "Gondvana Gantantra Party",
+        "votes": 4848,
+        "pct": 0.42,
+        "isWinner": false
+      },
+      {
+        "name": "Er. Pravin Gajbhiye \\\"dada\\\"",
+        "party": "Independent",
+        "votes": 3440,
+        "pct": 0.3,
+        "isWinner": false
+      },
+      {
+        "name": "Poornesh Kumar Jain",
+        "party": "Independent",
+        "votes": 2823,
+        "pct": 0.24,
+        "isWinner": false
+      },
+      {
+        "name": "Swatanatra Samaj Sevi Vinay Chakravarti",
+        "party": "Independent",
+        "votes": 2491,
+        "pct": 0.22,
+        "isWinner": false
+      },
+      {
+        "name": "Jagdish Singh Lodhi",
+        "party": "Bhartiya Shakti Chetna Party",
+        "votes": 1875,
+        "pct": 0.16,
+        "isWinner": false
+      },
+      {
+        "name": "Dinesh Yadav",
+        "party": "Independent",
+        "votes": 1484,
+        "pct": 0.13,
+        "isWinner": false
+      },
+      {
+        "name": "Dr. Dhai Akshar",
+        "party": "Independent",
+        "votes": 1400,
+        "pct": 0.12,
+        "isWinner": false
+      },
+      {
+        "name": "Ashok Rana",
+        "party": "Rashtra Nirman Party",
+        "votes": 1228,
+        "pct": 0.11,
+        "isWinner": false
+      },
+      {
+        "name": "Santosh Kumar Kushwaha",
+        "party": "Independent",
+        "votes": 1204,
+        "pct": 0.1,
+        "isWinner": false
+      },
+      {
+        "name": "Dasai Ram Kol",
+        "party": "Aadim Samaj Party",
+        "votes": 1100,
+        "pct": 0.09,
+        "isWinner": false
+      },
+      {
+        "name": "Comrade Sachin Jain",
+        "party": "Socialist Unity Centre of India (Communist)",
+        "votes": 876,
+        "pct": 0.08,
+        "isWinner": false
+      },
+      {
+        "name": "Gulab Singh",
+        "party": "Independent",
+        "votes": 829,
+        "pct": 0.07,
+        "isWinner": false
+      },
+      {
+        "name": "Lal Singh",
+        "party": "Rashtriya Samaj Dal (R)",
+        "votes": 752,
+        "pct": 0.06,
+        "isWinner": false
+      },
+      {
+        "name": "Ramkumar Pasi",
+        "party": "Bahujan Awam Party",
+        "votes": 690,
+        "pct": 0.06,
+        "isWinner": false
+      }
+    ],
+    "past": [
+      {
+        "year": 2019,
+        "winner": {
+          "name": "Rakesh Singh",
+          "party": "Bharatiya Janata Party",
+          "votes": 826454,
+          "pct": 65.41
+        },
+        "runnerUp": {
+          "name": "Vivek Krishna Tankha",
+          "party": "Indian National Congress",
+          "votes": 371710,
+          "pct": 29.42
+        },
+        "margin": 454744,
+        "turnout": {
+          "pct": 69.46,
+          "votes": 1264060
+        }
+      },
+      {
+        "year": 2014,
+        "winner": {
+          "name": "Rakesh Singh",
+          "party": "Bharatiya Janata Party",
+          "votes": 564609,
+          "pct": 56.34
+        },
+        "runnerUp": {
+          "name": "Vivek Krishna Tankha",
+          "party": "Indian National Congress",
+          "votes": 355970,
+          "pct": 35.52
+        },
+        "margin": 208639,
+        "turnout": {
+          "pct": 58.55,
+          "votes": 1002184
+        }
+      }
+    ],
+    "assemblySegments": [
+      {
+        "no": 95,
+        "name": "Patan",
+        "district": "Jabalpur",
+        "reserved": "General"
+      },
+      {
+        "no": 96,
+        "name": "Bargi",
+        "district": "Jabalpur",
+        "reserved": "General"
+      },
+      {
+        "no": 97,
+        "name": "Jabalpur East",
+        "district": "Jabalpur",
+        "reserved": "SC"
+      },
+      {
+        "no": 98,
+        "name": "Jabalpur North",
+        "district": "Jabalpur",
+        "reserved": "General"
+      },
+      {
+        "no": 99,
+        "name": "Jabalpur Cantt",
+        "district": "Jabalpur",
+        "reserved": "General"
+      },
+      {
+        "no": 100,
+        "name": "Jabalpur West",
+        "district": "Jabalpur",
+        "reserved": "General"
+      },
+      {
+        "no": 101,
+        "name": "Panagar",
+        "district": "Jabalpur",
+        "reserved": "General"
+      },
+      {
+        "no": 102,
+        "name": "Sihora",
+        "district": "Jabalpur",
+        "reserved": "ST"
+      }
+    ],
+    "nearby": [
+      {
+        "constituency": "Shahdol",
+        "slug": "shahdol",
+        "winner": "Smt. Himadri Singh",
+        "party": "Bharatiya Janata Party",
+        "margin": 397340
+      },
+      {
+        "constituency": "Mandla",
+        "slug": "mandla",
+        "winner": "Faggan Singh Kulaste",
+        "party": "Bharatiya Janata Party",
+        "margin": 103846
+      },
+      {
+        "constituency": "Hoshangabad",
+        "slug": "hoshangabad",
+        "winner": "Darshan Singh Choudhary",
+        "party": "Bharatiya Janata Party",
+        "margin": 431696
+      }
+    ]
+  },
+  "chandauli": {
+    "slug": "chandauli",
+    "name": "Chandauli",
+    "state": "Uttar Pradesh",
+    "stateSlug": "uttar-pradesh",
+    "stateCode": "S24",
+    "constNo": 76,
+    "reserved": "General",
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Chandauli_Lok_Sabha_constituency",
+    "oneindiaUrl": "https://www.oneindia.com/lok-sabha-elections/uttar-pradesh/chandauli/",
+    "turnout": {
+      "pct": 60.57,
+      "votes": 1116499
+    },
+    "candidates": [
+      {
+        "name": "Birendra Singh",
+        "party": "Samajwadi Party",
+        "votes": 474476,
+        "pct": 42.5,
+        "isWinner": true
+      },
+      {
+        "name": "Dr. Mahendra Nath Pandey",
+        "party": "Bharatiya Janata Party",
+        "votes": 452911,
+        "pct": 40.57,
+        "isWinner": false
+      },
+      {
+        "name": "Satyendra Kumar Maurya",
+        "party": "Bahujan Samaj Party",
+        "votes": 159903,
+        "pct": 14.32,
+        "isWinner": false
+      },
+      {
+        "name": "NOTA",
+        "party": "None of the Above",
+        "votes": 9005,
+        "pct": 0.81,
+        "isWinner": false
+      },
+      {
+        "name": "Shobhanath Prajapati",
+        "party": "Bhagidari Party (P)",
+        "votes": 4032,
+        "pct": 0.36,
+        "isWinner": false
+      },
+      {
+        "name": "Sher Singh",
+        "party": "Yuga Thulasi Party",
+        "votes": 3096,
+        "pct": 0.28,
+        "isWinner": false
+      },
+      {
+        "name": "Santosh Kumar",
+        "party": "Independent",
+        "votes": 2969,
+        "pct": 0.27,
+        "isWinner": false
+      },
+      {
+        "name": "Rajesh Vishwakarma",
+        "party": "Moulik Adhikar Party",
+        "votes": 2762,
+        "pct": 0.25,
+        "isWinner": false
+      },
+      {
+        "name": "Arvind Kumar Patel",
+        "party": "Sardar Patel Siddhant Party",
+        "votes": 2745,
+        "pct": 0.25,
+        "isWinner": false
+      },
+      {
+        "name": "Sanjay Kumar Sinha",
+        "party": "Jai Hind National Party",
+        "votes": 2623,
+        "pct": 0.23,
+        "isWinner": false
+      },
+      {
+        "name": "Ram Govind",
+        "party": "Samajhdar Party",
+        "votes": 1977,
+        "pct": 0.18,
+        "isWinner": false
+      }
+    ],
+    "past": [
+      {
+        "year": 2019,
+        "winner": {
+          "name": "Mahendra Nath Pandey",
+          "party": "Bharatiya Janata Party",
+          "votes": 510733,
+          "pct": 47.07
+        },
+        "runnerUp": {
+          "name": "Sanjay Singh Chauhan",
+          "party": "Samajwadi Party",
+          "votes": 496774,
+          "pct": 45.79
+        },
+        "margin": 13959,
+        "turnout": {
+          "pct": 61.83,
+          "votes": 1086193
+        }
+      },
+      {
+        "year": 2014,
+        "winner": {
+          "name": "Mahendra Nath Pandey",
+          "party": "Bharatiya Janata Party",
+          "votes": 414135,
+          "pct": 42.23
+        },
+        "runnerUp": {
+          "name": "Anil Kumar Maurya",
+          "party": "Bahujan Samaj Party",
+          "votes": 257379,
+          "pct": 26.25
+        },
+        "margin": 156756,
+        "turnout": {
+          "pct": 61.56,
+          "votes": 980654
+        }
+      }
+    ],
+    "assemblySegments": [
+      {
+        "no": 380,
+        "name": "Mughalsarai",
+        "district": "Chandauli",
+        "reserved": "General"
+      },
+      {
+        "no": 381,
+        "name": "Sakaldiha",
+        "district": "Chandauli",
+        "reserved": "General"
+      },
+      {
+        "no": 382,
+        "name": "Saiyadraja",
+        "district": "Chandauli",
+        "reserved": "General"
+      },
+      {
+        "no": 385,
+        "name": "Ajagara",
+        "district": "Varanasi",
+        "reserved": "SC"
+      },
+      {
+        "no": 386,
+        "name": "Shivpur",
+        "district": "Varanasi",
+        "reserved": "General"
+      }
+    ],
+    "nearby": [
+      {
+        "constituency": "Ghazipur",
+        "slug": "ghazipur",
+        "winner": "Afzal Ansari",
+        "party": "Samajwadi Party",
+        "margin": 124861
+      },
+      {
+        "constituency": "Varanasi",
+        "slug": "varanasi",
+        "winner": "Narendra Modi",
+        "party": "Bharatiya Janata Party",
+        "margin": 152513
+      },
+      {
+        "constituency": "Mirzapur",
+        "slug": "mirzapur",
+        "winner": "Anupriya Patel",
+        "party": "Apna Dal (Soneylal)",
+        "margin": 37810
+      }
+    ]
+  },
+  "bharatpur": {
+    "slug": "bharatpur",
+    "name": "Bharatpur",
+    "state": "Rajasthan",
+    "stateSlug": "rajasthan",
+    "stateCode": "S20",
+    "constNo": 9,
+    "reserved": "SC",
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Bharatpur_Lok_Sabha_constituency",
+    "oneindiaUrl": "https://www.oneindia.com/lok-sabha-elections/rajasthan/bharatpur/",
+    "turnout": {
+      "pct": 53.46,
+      "votes": 1136014
+    },
+    "candidates": [
+      {
+        "name": "Sanjana Jatav",
+        "party": "Indian National Congress",
+        "votes": 579890,
+        "pct": 51.18,
+        "isWinner": true
+      },
+      {
+        "name": "Ramswaroop Koli",
+        "party": "Bharatiya Janata Party",
+        "votes": 527907,
+        "pct": 46.59,
+        "isWinner": false
+      },
+      {
+        "name": "Anjila Jatav",
+        "party": "Bahujan Samaj Party",
+        "votes": 9508,
+        "pct": 0.84,
+        "isWinner": false
+      },
+      {
+        "name": "NOTA",
+        "party": "None of the Above",
+        "votes": 5443,
+        "pct": 0.48,
+        "isWinner": false
+      },
+      {
+        "name": "Aneeta",
+        "party": "Independent",
+        "votes": 5119,
+        "pct": 0.45,
+        "isWinner": false
+      },
+      {
+        "name": "Purushottam Lal",
+        "party": "Independent",
+        "votes": 2747,
+        "pct": 0.24,
+        "isWinner": false
+      },
+      {
+        "name": "Pushpendar Kumar",
+        "party": "Independent",
+        "votes": 2386,
+        "pct": 0.21,
+        "isWinner": false
+      }
+    ],
+    "past": [
+      {
+        "year": 2019,
+        "winner": {
+          "name": "Ranjeeta Koli",
+          "party": "Bharatiya Janata Party",
+          "votes": 707992,
+          "pct": 61.62
+        },
+        "runnerUp": {
+          "name": "Abhijeet Kumar Jatav",
+          "party": "Indian National Congress",
+          "votes": 389593,
+          "pct": 33.91
+        },
+        "margin": 318399,
+        "turnout": {
+          "pct": 59.11,
+          "votes": 1146797
+        }
+      },
+      {
+        "year": 2014,
+        "winner": {
+          "name": "Bahadur Singh Koli",
+          "party": "Bharatiya Janata Party",
+          "votes": 579825,
+          "pct": 60.38
+        },
+        "runnerUp": {
+          "name": "Dr. Suresh Jatav",
+          "party": "Indian National Congress",
+          "votes": 334357,
+          "pct": 34.82
+        },
+        "margin": 245468,
+        "turnout": {
+          "pct": 57,
+          "votes": 963675
+        }
+      }
+    ],
+    "assemblySegments": [
+      {
+        "no": 69,
+        "name": "Kathumar",
+        "district": "Alwar",
+        "reserved": "SC"
+      },
+      {
+        "no": 70,
+        "name": "Kaman",
+        "district": "Deeg",
+        "reserved": "General"
+      },
+      {
+        "no": 71,
+        "name": "Nagar",
+        "district": "Deeg",
+        "reserved": "General"
+      },
+      {
+        "no": 72,
+        "name": "Deeg-Kumher",
+        "district": "Deeg",
+        "reserved": "General"
+      },
+      {
+        "no": 73,
+        "name": "Bharatpur",
+        "district": "Bharatpur",
+        "reserved": "General"
+      },
+      {
+        "no": 74,
+        "name": "Nadbai",
+        "district": "Bharatpur",
+        "reserved": "General"
+      },
+      {
+        "no": 75,
+        "name": "Weir",
+        "district": "Bharatpur",
+        "reserved": "SC"
+      },
+      {
+        "no": 76,
+        "name": "Bayana",
+        "district": "Bharatpur",
+        "reserved": "SC"
+      }
+    ],
+    "nearby": [
+      {
+        "constituency": "Alwar",
+        "slug": "alwar",
+        "winner": "Bhupender Yadav",
+        "party": "Bharatiya Janata Party",
+        "margin": 48282
+      },
+      {
+        "constituency": "Karauli-Dholpur",
+        "slug": "karauli-dholpur",
+        "winner": "Bhajan Lal Jatav",
+        "party": "Indian National Congress",
+        "margin": 98945
+      },
+      {
+        "constituency": "Dausa",
+        "slug": "dausa",
+        "winner": "Murari Lal Meena",
+        "party": "Indian National Congress",
+        "margin": 237340
+      }
+    ]
+  },
+  "rewa": {
+    "slug": "rewa",
+    "name": "Rewa",
+    "state": "Madhya Pradesh",
+    "stateSlug": "madhya-pradesh",
+    "stateCode": "S12",
+    "constNo": 10,
+    "reserved": "General",
+    "wikipediaUrl": "https://en.wikipedia.org/wiki/Rewa_Lok_Sabha_constituency",
+    "oneindiaUrl": "https://www.oneindia.com/lok-sabha-elections/madhya-pradesh/rewa/",
+    "turnout": {
+      "pct": 49.43,
+      "votes": 918129
+    },
+    "candidates": [
+      {
+        "name": "Janardan Mishra",
+        "party": "Bharatiya Janata Party",
+        "votes": 477459,
+        "pct": 52,
+        "isWinner": true
+      },
+      {
+        "name": "Neelam Abhay Mishra",
+        "party": "Indian National Congress",
+        "votes": 284085,
+        "pct": 30.94,
+        "isWinner": false
+      },
+      {
+        "name": "Adv. Abhishek Master Buddhsen Patel",
+        "party": "Bahujan Samaj Party",
+        "votes": 117221,
+        "pct": 12.77,
+        "isWinner": false
+      },
+      {
+        "name": "NOTA",
+        "party": "None of the Above",
+        "votes": 6936,
+        "pct": 0.76,
+        "isWinner": false
+      },
+      {
+        "name": "Dayashankar Pandey",
+        "party": "Independent",
+        "votes": 4610,
+        "pct": 0.5,
+        "isWinner": false
+      },
+      {
+        "name": "Roshan Lal Kol",
+        "party": "Independent",
+        "votes": 4122,
+        "pct": 0.45,
+        "isWinner": false
+      },
+      {
+        "name": "Er. Devendra Singh",
+        "party": "Sapaks Party",
+        "votes": 4076,
+        "pct": 0.44,
+        "isWinner": false
+      },
+      {
+        "name": "Er. Ram Kumar Soni",
+        "party": "Independent",
+        "votes": 3873,
+        "pct": 0.42,
+        "isWinner": false
+      },
+      {
+        "name": "Ram Gopal Singh",
+        "party": "Peoples Party of India (Democratic)",
+        "votes": 3509,
+        "pct": 0.38,
+        "isWinner": false
+      },
+      {
+        "name": "Prassan Jeet Singh",
+        "party": "Independent",
+        "votes": 3313,
+        "pct": 0.36,
+        "isWinner": false
+      },
+      {
+        "name": "Janardan Mishra",
+        "party": "Independent",
+        "votes": 2295,
+        "pct": 0.25,
+        "isWinner": false
+      },
+      {
+        "name": "Ranjan Gupta",
+        "party": "Rashtravadi Bharat Party",
+        "votes": 2160,
+        "pct": 0.24,
+        "isWinner": false
+      },
+      {
+        "name": "Vipin Singh Patel",
+        "party": "Rashtriya Hind Ekta Dal",
+        "votes": 1806,
+        "pct": 0.2,
+        "isWinner": false
+      },
+      {
+        "name": "Arunendra Narayan Pandey",
+        "party": "Independent",
+        "votes": 1551,
+        "pct": 0.17,
+        "isWinner": false
+      },
+      {
+        "name": "Arun Tiwari \\'mintu\\'",
+        "party": "Independent",
+        "votes": 1113,
+        "pct": 0.12,
+        "isWinner": false
+      }
+    ],
+    "past": [
+      {
+        "year": 2019,
+        "winner": {
+          "name": "Janardan Mishra",
+          "party": "Bharatiya Janata Party",
+          "votes": 583745,
+          "pct": 57.61
+        },
+        "runnerUp": {
+          "name": "Siddharth Tiwari \"Raj\"",
+          "party": "Indian National Congress",
+          "votes": 270938,
+          "pct": 26.74
+        },
+        "margin": 312807,
+        "turnout": {
+          "pct": 60.41,
+          "votes": 1014632
+        }
+      },
+      {
+        "year": 2014,
+        "winner": {
+          "name": "Janardan Mishra",
+          "party": "Bharatiya Janata Party",
+          "votes": 383320,
+          "pct": 46.17
+        },
+        "runnerUp": {
+          "name": "Sundar Lal Tiwari",
+          "party": "Indian National Congress",
+          "votes": 214594,
+          "pct": 25.85
+        },
+        "margin": 168726,
+        "turnout": {
+          "pct": 53.73,
+          "votes": 830002
+        }
+      }
+    ],
+    "assemblySegments": [
+      {
+        "no": 68,
+        "name": "Sirmour",
+        "district": "Rewa",
+        "reserved": "General"
+      },
+      {
+        "no": 69,
+        "name": "Semariya",
+        "district": "Rewa",
+        "reserved": "General"
+      },
+      {
+        "no": 70,
+        "name": "Teonthar",
+        "district": "Rewa",
+        "reserved": "General"
+      },
+      {
+        "no": 71,
+        "name": "Mauganj",
+        "district": "Rewa",
+        "reserved": "General"
+      },
+      {
+        "no": 72,
+        "name": "Deotalab",
+        "district": "Rewa",
+        "reserved": "General"
+      },
+      {
+        "no": 73,
+        "name": "Mangawan",
+        "district": "Rewa",
+        "reserved": "SC"
+      },
+      {
+        "no": 74,
+        "name": "Rewa",
+        "district": "Rewa",
+        "reserved": "General"
+      },
+      {
+        "no": 75,
+        "name": "Gurh",
+        "district": "Rewa",
+        "reserved": "General"
+      }
+    ],
+    "nearby": [
+      {
+        "constituency": "Satna",
+        "slug": "satna",
+        "winner": "Ganesh Singh",
+        "party": "Bharatiya Janata Party",
+        "margin": 84949
+      },
+      {
+        "constituency": "Sidhi",
+        "slug": "sidhi",
+        "winner": "Dr. Rajesh Mishra",
+        "party": "Bharatiya Janata Party",
+        "margin": 206416
+      },
+      {
+        "constituency": "Shahdol",
+        "slug": "shahdol",
+        "winner": "Smt. Himadri Singh",
+        "party": "Bharatiya Janata Party",
+        "margin": 397340
+      }
+    ]
+  }
+}
